@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nahu Labs — Sistemas operacionales, bien construidos. Automatización, software e inteligencia artificial para empresas que quieren escalar sin fricción.">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Nahu Labs — Sistemas Operacionales, Bien Construidos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER / NAVIGATION
+       Fixed, glassmorphism, scroll-aware background.
+       ============================================================ -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Nahu Labs — Inicio">
+        <span class="logo-mark">N</span><span class="logo-text">ahu Labs</span>
+      </a>
+
+      <nav class="main-nav" role="navigation" aria-label="Navegación principal">
+        <ul>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <a href="mailto:hello@nahulabs.com" class="nav-cta">Hablemos</a>
+
+      <button class="mobile-menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" aria-hidden="true">
+    <nav class="mobile-nav" role="navigation" aria-label="Navegación móvil">
+      <ul>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="mailto:hello@nahulabs.com" class="mobile-cta-link">Hablemos</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main-content">
+
+    <!-- ============================================================
+         SECTION 1 — HERO + ABOUT (combined)
+         100vh minus header. Everything centered.
+         ============================================================ -->
+    <section id="nosotros" class="hero" aria-labelledby="hero-heading">
+      <!-- Ambient glow behind the hero -->
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="hero-label hero-entrance">NAHU LABS</p>
+
+        <h1 id="hero-heading" class="hero-title hero-entrance">
+          Construimos sistemas que trabajan para vos
+        </h1>
+
+        <p class="hero-subtitle hero-entrance">
+          Automatización, software e inteligencia artificial para empresas que quieren escalar sin fricción.
+        </p>
+
+        <p class="hero-body hero-entrance">
+          No vendemos tecnología. Resolvemos problemas. Diseñamos infraestructura operacional que conecta tus herramientas, automatiza tus procesos y libera a tu equipo para hacer lo que realmente importa.
+        </p>
+
+        <div class="hero-actions hero-entrance">
+          <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+          <a href="mailto:hello@nahulabs.com" class="btn btn-secondary">Contactar</a>
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <span class="scroll-chevron"></span>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2 — PROYECTOS
+         Bento-style grid with 3 project cards.
+         ============================================================ -->
+    <section id="proyectos" class="section projects" aria-labelledby="projects-heading">
+      <!-- Animated gold gradient divider -->
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-label">PROYECTOS</p>
+          <h2 id="projects-heading" class="section-title">Lo que construimos</h2>
+          <p class="section-subtitle">Sistemas en producción que resuelven problemas reales.</p>
+        </header>
+
+        <div class="projects-grid" data-stagger>
+
+          <!-- Card 1 — Aramburu (full width) -->
+          <article class="project-card project-card--large reveal">
+            <div class="project-card-glow" aria-hidden="true"></div>
+            <div class="project-card-content">
+              <div class="project-card-top">
+                <span class="project-pill">Dashboard</span>
+                <h3 class="project-card-title">Aramburu</h3>
+                <p class="project-card-desc">
+                  Sistema integral de gestión para restaurantes. Mesas, pedidos, cocina, caja, reservas y métricas — todo conectado en tiempo real para cada rol del equipo.
+                </p>
+              </div>
+              <div class="project-card-tags">
+                <span>Restaurantes</span>
+                <span>POS</span>
+                <span>Kitchen Display</span>
+                <span>Reservas</span>
+              </div>
+              <a href="https://aramburu-base-de-datos.vercel.app/" target="_blank" rel="noopener" class="project-card-link">
+                Ver proyecto <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <div class="project-card-decor" aria-hidden="true"></div>
+          </article>
+
+          <!-- Card 2 — JobSwipe (full width) -->
+          <article class="project-card project-card--large reveal">
+            <div class="project-card-glow" aria-hidden="true"></div>
+            <div class="project-card-content">
+              <div class="project-card-top">
+                <span class="project-pill">App</span>
+                <h3 class="project-card-title">JobSwipe</h3>
+                <p class="project-card-desc">
+                  Plataforma de búsqueda de empleo con mecánica de swipe. Los candidatos deslizan sobre ofertas laborales y el sistema genera matches inteligentes basados en skills, experiencia y preferencias.
+                </p>
+              </div>
+              <div class="project-card-tags">
+                <span>Empleo</span>
+                <span>Matching</span>
+                <span>React</span>
+                <span>Mobile-first</span>
+              </div>
+              <a href="https://tinder-jobs-three.vercel.app/candidate/swipe" target="_blank" rel="noopener" class="project-card-link">
+                Ver proyecto <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+            <div class="project-card-decor" aria-hidden="true"></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3 — CONTACTO
+         Centered, generous whitespace.
+         ============================================================ -->
+    <section id="contacto" class="section contact" aria-labelledby="contact-heading">
+      <!-- Animated gold gradient divider -->
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <div class="container container--narrow">
+        <header class="section-header reveal">
+          <p class="section-label">CONTACTO</p>
+          <h2 id="contact-heading" class="section-title contact-title">Hablemos</h2>
+          <p class="section-subtitle">Contanos qué problema querés resolver. Respondemos en menos de 24 horas.</p>
+        </header>
+
+        <a href="mailto:hello@nahulabs.com" class="contact-email reveal">hello@nahulabs.com</a>
+
+        <div class="contact-social reveal">
+          <a href="#" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="#" class="social-link" aria-label="WhatsApp" target="_blank" rel="noopener">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 14.5c-.3.8-.9 1.4-1.7 1.6-1.2.3-2.5-.2-3.5-1-1.2-.9-2.3-2.1-3-3.5-.5-.9-.7-2-.3-3 .2-.6.7-1.2 1.3-1.5.4-.2.8-.1 1.1.2l1.5 1.5c.3.3.3.7 0 1l-.8.8c-.2.2-.2.5-.1.7.3.6.8 1.1 1.4 1.4.2.1.5.1.7-.1l.8-.8c.3-.3.7-.3 1 0l1.5 1.5c.3.3.4.7.1 1.2z"/><path d="M21 12c0-4.9-3.9-8.9-8.7-9h-.6c-4.9.1-8.7 4.1-8.7 9 0 1.8.5 3.4 1.4 4.8L3 21l5.2-1.5c1.3.9 2.9 1.5 4.7 1.5h.6c4.9-.1 8.5-4.1 8.5-9z"/></svg>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       Minimal, centered, single row.
+       ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <a href="#" class="footer-logo" aria-label="Nahu Labs">
+        <span class="logo-mark">N</span><span class="logo-text">ahu Labs</span>
+      </a>
+      <p class="footer-tagline">Sistemas operacionales, bien construidos.</p>
+      <p class="footer-copy">&copy; 2026 Nahu Labs</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
