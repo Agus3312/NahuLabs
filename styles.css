@@ -45,7 +45,7 @@
 
   --color-text-primary:     #ededed;
   --color-text-secondary:   #888888;
-  --color-text-muted:       #555555;
+  --color-text-muted:       #767676;
 
   /* Typography */
   --font-headline:  'EB Garamond', 'Times New Roman', Georgia, serif;
@@ -113,6 +113,74 @@
   --glass-blur:         20px;
   --glass-bg:           rgba(17, 17, 17, 0.6);
   --glass-border:       1px solid rgba(255, 255, 255, 0.06);
+}
+
+
+/* ============================================================
+   SELF-HOSTED FONTS — @font-face declarations
+   ============================================================ */
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/eb-garamond-italic-400.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/eb-garamond-italic-500.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/eb-garamond-400.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/eb-garamond-500.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('./fonts/inter-300.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/inter-400.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/inter-500.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/inter-600.ttf') format('truetype');
 }
 
 
@@ -387,8 +455,9 @@ em, i {
   width: 100%;
 }
 
-.main-nav a.nav-active {
-  color: var(--color-accent);
+.main-nav a.nav-active::after {
+  width: 100%;
+  background-color: var(--color-accent);
 }
 
 /* Nav CTA Pill */
