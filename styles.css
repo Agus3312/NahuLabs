@@ -1054,7 +1054,7 @@ em, i {
 
 .footer-copy {
   font-size: var(--text-label);
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-top: var(--space-xs);
 }
 
