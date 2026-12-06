@@ -2,7 +2,7 @@
   "proyectos": [
     {
       "nombre": "Aramburu",
-      "descripcion": "Base de datos y gestión para restaurantes: punto de venta y reservas.",
+      "descripcion": "Gestión integral para restaurantes: mesas, pedidos, cocina, caja y reservas.",
       "url": "https://aramburu-base-de-datos.vercel.app/",
       "estado": "en-vivo",
       "etiquetas": ["Restaurantes", "POS", "Reservas"],

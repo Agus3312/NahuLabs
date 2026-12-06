@@ -11,7 +11,7 @@ test('escapa HTML en el nombre', () => {
 test('escapa atributos (comillas)', () => {
   const html = tarjetaHTML({ nombre: 'a"b', captura: 'x.webp' });
   assert.ok(!html.includes('alt="a"b'));
-  assert.ok(html.includes('&quot;'));
+  assert.ok(html.includes('alt="Captura de a&quot;b"'));
 });
 
 test('url no http(s) se descarta y no hay href', () => {
