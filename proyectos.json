@@ -1,0 +1,21 @@
+{
+  "proyectos": [
+    {
+      "nombre": "Aramburu",
+      "descripcion": "Base de datos y gestión para restaurantes: punto de venta y reservas.",
+      "url": "https://aramburu-base-de-datos.vercel.app/",
+      "estado": "en-vivo",
+      "etiquetas": ["Restaurantes", "POS", "Reservas"],
+      "captura": "capturas/aramburu.webp"
+    },
+    {
+      "nombre": "JobSwipe",
+      "descripcion": "Búsqueda de empleo con mecánica de swipe y matches inteligentes.",
+      "url": "https://tinder-jobs-three.vercel.app/candidate/swipe",
+      "estado": "en-vivo",
+      "etiquetas": ["Empleo", "App", "Matching"],
+      "captura": "capturas/jobswipe.webp"
+    }
+  ],
+  "softwares": []
+}
