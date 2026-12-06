@@ -1,443 +1,109 @@
-/**
- * Nahu Labs — Premium Final
- *
- * Every animation feels intentional and expensive.
- * Zero dependencies. Intersection Observer for scroll reveals,
- * hero entrance cascade, counter animations, scroll indicator.
- *
- * Inspired by Linear.app, Stripe.com, Vercel.com.
- * All animations respect prefers-reduced-motion.
- */
-(function () {
-  'use strict';
+// Panel de proyectos: pestañas Webs | Softwares sobre proyectos.json.
+import { tarjetaHTML, placeholderHTML, escapar } from './js/render.js';
 
-  // ============================================================
-  // REDUCED MOTION CHECK
-  // ============================================================
-  var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SECCIONES = { webs: 'Webs', softwares: 'Softwares' };
+const POR_DEFECTO = 'webs';
 
-  // ============================================================
-  // DOM REFERENCES
-  // ============================================================
-  var siteHeader = document.querySelector('.site-header');
-  var mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-  var mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
-  var mobileNavLinks = document.querySelectorAll('.mobile-nav a');
+const panel = document.getElementById('panel');
+const titulo = document.getElementById('titulo-seccion');
+const contador = document.getElementById('contador');
+const nav = document.querySelector('.segmentado');
+const tabs = [...document.querySelectorAll('[data-tab]')];
 
-  // ============================================================
-  // HEADER HEIGHT (dynamic fallback)
-  // ============================================================
-  var HEADER_HEIGHT = siteHeader ? siteHeader.offsetHeight : 72;
+let datos = null; // null = cargando, false = error
 
-  // ============================================================
-  // MOBILE MENU
-  // ============================================================
-  if (mobileMenuToggle && mobileMenuOverlay) {
-    function openMenu() {
-      mobileMenuToggle.classList.add('active');
-      mobileMenuToggle.setAttribute('aria-expanded', 'true');
-      mobileMenuOverlay.classList.add('active');
-      mobileMenuOverlay.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
+function seccionActual() {
+  const h = location.hash.slice(1);
+  return Object.hasOwn(SECCIONES, h) ? h : POR_DEFECTO;
+}
 
-    function closeMenu() {
-      mobileMenuToggle.classList.remove('active');
-      mobileMenuToggle.setAttribute('aria-expanded', 'false');
-      mobileMenuOverlay.classList.remove('active');
-      mobileMenuOverlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
+function textoContador(n) {
+  return `${n} ${n === 1 ? 'proyecto' : 'proyectos'}`;
+}
 
-    function toggleMenu() {
-      if (mobileMenuOverlay.classList.contains('active')) {
-        closeMenu();
-      } else {
-        openMenu();
-      }
-    }
+function mensaje(clase, tituloMsg, detalle) {
+  return (
+    `<div class="mensaje ${clase}">` +
+    `<span class="mensaje-icono" aria-hidden="true"></span>` +
+    `<p class="mensaje-titulo">${escapar(tituloMsg)}</p>` +
+    (detalle ? `<p class="mensaje-detalle">${escapar(detalle)}</p>` : '') +
+    `</div>`
+  );
+}
 
-    mobileMenuToggle.addEventListener('click', toggleMenu);
-
-    mobileNavLinks.forEach(function (link) {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && mobileMenuOverlay.classList.contains('active')) {
-        closeMenu();
-        mobileMenuToggle.focus();
-      }
-    });
+function render() {
+  const sec = seccionActual();
+  titulo.textContent = SECCIONES[sec];
+  nav.dataset.activo = sec;
+  for (const t of tabs) {
+    const activo = t.dataset.tab === sec;
+    t.setAttribute('aria-selected', String(activo));
+    t.tabIndex = activo ? 0 : -1;
+    if (activo) panel.setAttribute('aria-labelledby', t.id);
   }
 
-  // ============================================================
-  // SMOOTH SCROLL FOR ANCHOR LINKS
-  // ============================================================
-  function smoothScrollTo(target) {
-    if (!target) return;
+  if (datos === null) return;
+  panel.removeAttribute('aria-busy');
 
-    var targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
-    var offsetPosition = targetPosition - HEADER_HEIGHT - 24;
-
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth'
-    });
-  }
-
-  function handleAnchorClick(event) {
-    var link = event.currentTarget;
-    var href = link.getAttribute('href');
-
-    if (!href || href === '#' || !href.startsWith('#')) return;
-
-    var targetId = href.substring(1);
-    var target = document.getElementById(targetId);
-
-    if (target) {
-      event.preventDefault();
-      smoothScrollTo(target);
-
-      if (history.pushState) {
-        history.pushState(null, null, href);
-      }
-    }
-  }
-
-  var allHashLinks = document.querySelectorAll('a[href^="#"]');
-  allHashLinks.forEach(function (link) {
-    link.addEventListener('click', handleAnchorClick);
-  });
-
-  // ============================================================
-  // HEADER SCROLL BEHAVIOR
-  // Transparent → blurred background on scroll.
-  // ============================================================
-  if (siteHeader) {
-    var headerTicking = false;
-
-    window.addEventListener('scroll', function () {
-      if (!headerTicking) {
-        window.requestAnimationFrame(function () {
-          if (window.pageYOffset > 30) {
-            siteHeader.classList.add('scrolled');
-          } else {
-            siteHeader.classList.remove('scrolled');
-          }
-          headerTicking = false;
-        });
-        headerTicking = true;
-      }
-    });
-  }
-
-  // ============================================================
-  // ACTIVE NAV LINK HIGHLIGHT ON SCROLL
-  // ============================================================
-  (function () {
-    var sections = document.querySelectorAll('section[id]');
-    var navLinks = document.querySelectorAll('.main-nav a[href^="#"]');
-
-    if (!sections.length || !navLinks.length) return;
-
-    var navTicking = false;
-
-    function updateActiveNavLink() {
-      var scrollPosition = window.pageYOffset + HEADER_HEIGHT + 120;
-      var currentSection = null;
-
-      sections.forEach(function (section) {
-        var sectionTop = section.offsetTop;
-        var sectionBottom = sectionTop + section.offsetHeight;
-
-        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-          currentSection = section;
-        }
-      });
-
-      navLinks.forEach(function (link) {
-        link.classList.remove('nav-active');
-      });
-
-      if (currentSection) {
-        var currentId = currentSection.getAttribute('id');
-        navLinks.forEach(function (link) {
-          if (link.getAttribute('href') === '#' + currentId) {
-            link.classList.add('nav-active');
-          }
-        });
-      }
-    }
-
-    window.addEventListener('scroll', function () {
-      if (!navTicking) {
-        window.requestAnimationFrame(function () {
-          updateActiveNavLink();
-          navTicking = false;
-        });
-        navTicking = true;
-      }
-    });
-
-    updateActiveNavLink();
-  })();
-
-  // ============================================================
-  // ANIMATIONS — Skip if user prefers reduced motion
-  // ============================================================
-  if (prefersReducedMotion) {
-    // Immediately show all reveal elements
-    document.querySelectorAll('.reveal').forEach(function (el) {
-      el.classList.add('visible');
-    });
-
-    // Immediately show all hero entrance elements
-    document.querySelectorAll('.hero-entrance').forEach(function (el) {
-      el.classList.add('entrance-active');
-    });
-
-    // Immediately show section dividers
-    document.querySelectorAll('.section-divider').forEach(function (el) {
-      el.classList.add('visible');
-    });
-
-    // No further animation init needed
+  if (datos === false) {
+    contador.textContent = '';
+    panel.innerHTML = mensaje('mensaje-error', 'No pude cargar los proyectos', 'Probá recargar la página en un rato.');
     return;
   }
 
-  // ============================================================
-  // HERO ENTRANCE CASCADE
-  // Elements stagger in: label → title → subtitle → body → buttons
-  // ============================================================
-  function initHeroEntrance() {
-    var heroElements = document.querySelectorAll('.hero-entrance');
+  const lista = Array.isArray(datos[sec]) ? datos[sec] : [];
+  contador.textContent = textoContador(lista.length);
+  panel.innerHTML = lista.length
+    ? lista.map(tarjetaHTML).join('')
+    : mensaje('mensaje-vacio', 'Pronto, algo nuevo por acá', 'Estoy cocinando el próximo proyecto.');
+}
 
-    if (!heroElements.length) return;
+// Si una captura no carga, se cambia por el placeholder con la inicial.
+// El evento 'error' no burbujea, por eso se escucha en fase de captura.
+panel.addEventListener(
+  'error',
+  (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.closest('.tarjeta-captura')) return;
+    const nombre = img.closest('.tarjeta')?.querySelector('h3')?.textContent ?? '';
+    img.outerHTML = placeholderHTML(nombre);
+  },
+  true
+);
 
-    heroElements.forEach(function (el, index) {
-      el.style.setProperty('--entrance-index', index);
-    });
+nav.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-tab]');
+  if (t && t.dataset.tab !== seccionActual()) location.hash = t.dataset.tab;
+});
 
-    // Brief delay to let the page settle, then cascade entrance
-    setTimeout(function () {
-      heroElements.forEach(function (el) {
-        el.classList.add('entrance-active');
-      });
-    }, 120);
-  }
+// Flechas, Inicio y Fin para moverse entre pestañas (patrón ARIA de tabs).
+nav.addEventListener('keydown', (e) => {
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  let j = null;
+  if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+  else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+  else if (e.key === 'Home') j = 0;
+  else if (e.key === 'End') j = tabs.length - 1;
+  if (j === null) return;
+  e.preventDefault();
+  tabs[j].focus();
+  location.hash = tabs[j].dataset.tab;
+});
 
-  // ============================================================
-  // SCROLL REVEAL — Intersection Observer
-  // Individual elements + stagger containers.
-  // ============================================================
-  function initScrollReveal() {
-    var allRevealEls = document.querySelectorAll('.reveal');
-    var staggerContainers = document.querySelectorAll('[data-stagger]');
+window.addEventListener('hashchange', render);
 
-    // Build a Set of elements inside stagger containers
-    var staggerEls = new Set();
-    staggerContainers.forEach(function (container) {
-      container.querySelectorAll('.reveal').forEach(function (el) {
-        staggerEls.add(el);
-      });
-    });
+render();
 
-    // Observer for individual reveal elements (not inside stagger containers)
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -50px 0px'
-    });
-
-    // Observe individual elements
-    allRevealEls.forEach(function (el) {
-      if (!staggerEls.has(el)) {
-        revealObserver.observe(el);
-      }
-    });
-
-    // Observer for stagger containers
-    staggerContainers.forEach(function (container) {
-      var items = container.querySelectorAll('.reveal');
-
-      if (!items.length) return;
-
-      var staggerObserver = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) {
-          items.forEach(function (item, index) {
-            item.style.setProperty('--stagger-index', index);
-            // Force a layout recalculation so the transition picks up the delay
-            requestAnimationFrame(function () {
-              item.classList.add('visible');
-            });
-          });
-          staggerObserver.unobserve(container);
-        }
-      }, {
-        threshold: 0.08,
-        rootMargin: '0px 0px -40px 0px'
-      });
-
-      staggerObserver.observe(container);
-    });
-  }
-
-  // ============================================================
-  // COUNTER ANIMATION
-  // Animate metric numbers when they scroll into view.
-  // Uses easeOutCubic easing over the specified duration.
-  // ============================================================
-  function initCounterAnimation() {
-    var counterEls = document.querySelectorAll('.metric-counter');
-
-    if (!counterEls.length) return;
-
-    function easeOutCubic(t) {
-      return 1 - Math.pow(1 - t, 3);
-    }
-
-    function animateCounter(el) {
-      var target = parseFloat(el.getAttribute('data-counter'));
-      var duration = parseInt(el.getAttribute('data-counter-duration') || '1500', 10);
-      var decimals = el.getAttribute('data-counter-decimals');
-      var suffix = el.getAttribute('data-counter-suffix') || '';
-      var startTime = null;
-      var startValue = 0;
-
-      function updateCounter(timestamp) {
-        if (!startTime) startTime = timestamp;
-        var elapsed = timestamp - startTime;
-        var progress = Math.min(elapsed / duration, 1);
-        var easedProgress = easeOutCubic(progress);
-        var currentValue = startValue + (target - startValue) * easedProgress;
-
-        var displayValue;
-        if (decimals !== null) {
-          displayValue = currentValue.toFixed(parseInt(decimals, 10));
-        } else {
-          displayValue = Math.round(currentValue).toString();
-        }
-
-        // Replace commas with periods for Spanish locale consistency
-        el.textContent = displayValue + suffix;
-
-        if (progress < 1) {
-          requestAnimationFrame(updateCounter);
-        }
-      }
-
-      requestAnimationFrame(updateCounter);
-    }
-
-    var counterObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          counterObserver.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.4
-    });
-
-    counterEls.forEach(function (el) {
-      counterObserver.observe(el);
-    });
-  }
-
-  // ============================================================
-  // SECTION DIVIDER ANIMATION
-  // Gold gradient lines animate scaleX when they enter viewport.
-  // ============================================================
-  function initSectionDividers() {
-    var dividers = document.querySelectorAll('.section-divider');
-
-    if (!dividers.length) return;
-
-    var dividerObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          // Slight delay so the line draws after section header reveals
-          setTimeout(function () {
-            entry.target.classList.add('visible');
-          }, 400);
-          dividerObserver.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.3
-    });
-
-    dividers.forEach(function (divider) {
-      dividerObserver.observe(divider);
-    });
-  }
-
-  // ============================================================
-  // SCROLL INDICATOR FADE-OUT
-  // Animated chevron fades after scrolling past hero.
-  // ============================================================
-  function initScrollIndicator() {
-    var scrollIndicator = document.querySelector('.scroll-indicator');
-
-    if (!scrollIndicator) return;
-
-    var hidden = false;
-
-    window.addEventListener('scroll', function () {
-      if (!hidden && window.pageYOffset > 100) {
-        scrollIndicator.style.opacity = '0';
-        scrollIndicator.style.transition = 'opacity 0.5s ease, animation 0.3s ease';
-        scrollIndicator.style.animationPlayState = 'paused';
-        hidden = true;
-      } else if (hidden && window.pageYOffset <= 80) {
-        scrollIndicator.style.opacity = '0.4';
-        scrollIndicator.style.animationPlayState = 'running';
-        hidden = false;
-      }
-    });
-  }
-
-  // ============================================================
-  // PROJECT CARD MOUSE TRACKING GLOW
-  // Subtle radial gradient follows cursor on hover for premium feel.
-  // ============================================================
-  function initCardGlow() {
-    var cards = document.querySelectorAll('.project-card');
-
-    if (!cards.length) return;
-
-    cards.forEach(function (card) {
-      card.addEventListener('mousemove', function (event) {
-        var rect = card.getBoundingClientRect();
-        var x = ((event.clientX - rect.left) / rect.width) * 100;
-        var y = ((event.clientY - rect.top) / rect.height) * 100;
-        card.style.setProperty('--mouse-x', x + '%');
-        card.style.setProperty('--mouse-y', y + '%');
-      });
-    });
-  }
-
-  // ============================================================
-  // INIT ALL ANIMATIONS
-  // ============================================================
-  initHeroEntrance();
-
-  // Delay scroll reveal slightly so hero entrance completes first
-  setTimeout(function () {
-    initScrollReveal();
-    initSectionDividers();
-  }, 300);
-
-  initCounterAnimation();
-  initScrollIndicator();
-  initCardGlow();
-
-})();
+fetch('proyectos.json')
+  .then((r) => {
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  })
+  .then((json) => {
+    datos = json && typeof json === 'object' ? json : false;
+  })
+  .catch(() => {
+    datos = false;
+  })
+  .finally(render);
