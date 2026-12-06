@@ -155,6 +155,17 @@ try {
     assert.deepEqual(malos, { inline: 0, on: 0 });
     await p.context().close();
   });
+
+  await caso('Google Tag Manager: arranque en dataLayer y script del contenedor', async () => {
+    const p = await pagina();
+    await p.goto(base + '/');
+    const r = await p.evaluate(() => ({
+      arranque: (window.dataLayer || []).some((e) => e && e.event === 'gtm.js' && typeof e['gtm.start'] === 'number'),
+      script: [...document.scripts].some((s) => s.src === 'https://www.googletagmanager.com/gtm.js?id=GTM-N9S4DP58'),
+    }));
+    assert.deepEqual(r, { arranque: true, script: true });
+    await p.context().close();
+  });
 } finally {
   if (navegador) await navegador.close();
   servidor.kill();
