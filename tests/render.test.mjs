@@ -9,9 +9,11 @@ test('escapa HTML en el nombre', () => {
 });
 
 test('escapa atributos (comillas)', () => {
-  const html = tarjetaHTML({ nombre: 'a"b', captura: 'x.webp' });
-  assert.ok(!html.includes('alt="a"b'));
-  assert.ok(html.includes('alt="Captura de a&quot;b"'));
+  const html = tarjetaHTML({ nombre: 'a"b', url: 'https://x.test/?q="1"', captura: 'x.webp' });
+  assert.ok(html.includes('alt=""'));
+  assert.ok(html.includes('<h2>a&quot;b</h2>'));
+  assert.match(html, /href="[^"]*"/);
+  assert.ok(!html.includes('q="1"'));
 });
 
 test('url no http(s) se descarta y no hay href', () => {

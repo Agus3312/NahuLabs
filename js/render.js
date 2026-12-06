@@ -67,13 +67,13 @@ export function tarjetaHTML(p) {
   const n = normalizar(p);
   const est = estadoInfo(n.estado);
   const captura = n.captura
-    ? `<img src="${escapar(n.captura)}" alt="${escapar('Captura de ' + n.nombre)}" loading="lazy">`
+    ? `<img src="${escapar(n.captura)}" alt="" loading="lazy">`
     : placeholderHTML(n.nombre);
   const etiquetas = n.etiquetas.map((t) => `<li>${escapar(t)}</li>`).join('');
   const cuerpo =
     `<div class="tarjeta-captura">${captura}</div>` +
-    `<span class="tarjeta-estado ${est.clase}">${est.icono} ${est.texto}</span>` +
-    `<h3>${escapar(n.nombre)}</h3>` +
+    `<span class="tarjeta-estado ${est.clase}"><span aria-hidden="true">${est.icono}</span> ${est.texto}</span>` +
+    `<h2>${escapar(n.nombre)}</h2>` +
     `<p>${escapar(n.descripcion)}</p>` +
     `<ul class="tarjeta-etiquetas">${etiquetas}</ul>`;
   return n.url

@@ -6,7 +6,7 @@
       "url": "https://aramburu-base-de-datos.vercel.app/",
       "estado": "en-vivo",
       "etiquetas": ["Restaurantes", "POS", "Reservas"],
-      "captura": "capturas/aramburu.png"
+      "captura": "capturas/aramburu.jpg"
     },
     {
       "nombre": "JobSwipe",
@@ -14,7 +14,7 @@
       "url": "https://tinder-jobs-three.vercel.app/candidate/swipe",
       "estado": "en-vivo",
       "etiquetas": ["Empleo", "App", "Matching"],
-      "captura": "capturas/jobswipe.png"
+      "captura": "capturas/jobswipe.jpg"
     }
   ],
   "softwares": []

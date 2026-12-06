@@ -14,7 +14,7 @@ let datos = null; // null = cargando, false = error
 
 function seccionActual() {
   const h = location.hash.slice(1);
-  return Object.hasOwn(SECCIONES, h) ? h : POR_DEFECTO;
+  return Object.prototype.hasOwnProperty.call(SECCIONES, h) ? h : POR_DEFECTO;
 }
 
 function textoContador(n) {
@@ -65,7 +65,7 @@ panel.addEventListener(
   (e) => {
     const img = e.target;
     if (!(img instanceof HTMLImageElement) || !img.closest('.tarjeta-captura')) return;
-    const nombre = img.closest('.tarjeta')?.querySelector('h3')?.textContent ?? '';
+    const nombre = img.closest('.tarjeta')?.querySelector('h2')?.textContent ?? '';
     img.outerHTML = placeholderHTML(nombre);
   },
   true

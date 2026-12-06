@@ -47,6 +47,7 @@ body {
 }
 
 h1,
+h2,
 h3,
 p,
 ul {
@@ -234,7 +235,7 @@ ul {
 
 .encabezado h1 {
   font-size: clamp(40px, 5.5vw, 56px);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.07;
   letter-spacing: -0.035em;
 }
@@ -326,7 +327,7 @@ a.tarjeta:hover .tarjeta-placeholder {
 }
 
 .tarjeta-estado,
-.tarjeta h3,
+.tarjeta h2,
 .tarjeta p,
 .tarjeta-etiquetas {
   margin-left: 10px;
@@ -356,7 +357,11 @@ a.tarjeta:hover .tarjeta-placeholder {
   color: #8a5a00;
 }
 
-.tarjeta h3 {
+.estado-archivado {
+  color: #5c5c61;
+}
+
+.tarjeta h2 {
   margin-top: 12px;
   font-size: 22px;
   font-weight: 600;
