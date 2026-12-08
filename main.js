@@ -1,7 +1,7 @@
 // Panel de proyectos: pestañas Webs | Softwares sobre proyectos.json.
 import { tarjetaHTML, placeholderHTML, escapar } from './js/render.js';
 
-const SECCIONES = { webs: 'Webs', softwares: 'Softwares' };
+const SECCIONES = { webs: 'Webs', softwares: 'Softwares', hobbies: 'Hecho porque sí' };
 const POR_DEFECTO = 'webs';
 
 const panel = document.getElementById('panel');

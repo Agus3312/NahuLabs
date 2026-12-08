@@ -103,6 +103,18 @@ try {
     await p.context().close();
   });
 
+  await caso('#hobbies muestra el contador de Monopoly con link interno', async () => {
+    const p = await pagina();
+    await p.goto(base + '/#hobbies');
+    await p.locator('.tarjeta').first().waitFor({ timeout: 5000 });
+    assert.equal((await p.locator('#titulo-seccion').textContent()).trim(), 'Hecho porque sí');
+    const t = p.locator('.tarjeta', { hasText: 'Monopoly' });
+    assert.equal(await t.getAttribute('href'), '/monopoly/');
+    assert.equal(await t.getAttribute('target'), null);
+    assert.equal(await p.locator('[data-tab="hobbies"]').getAttribute('aria-selected'), 'true');
+    await p.context().close();
+  });
+
   await caso('/#foo muestra Webs', async () => {
     const p = await pagina();
     await p.goto(base + '/#foo');
@@ -138,6 +150,7 @@ try {
     assert.ok(anchos[0] <= anchos[1], `scrollWidth ${anchos[0]} > ${anchos[1]}`);
     assert.ok(await p.locator('[data-tab="webs"]').isVisible());
     assert.ok(await p.locator('[data-tab="softwares"]').isVisible());
+    assert.ok(await p.locator('[data-tab="hobbies"]').isVisible());
     await p.context().close();
   });
 

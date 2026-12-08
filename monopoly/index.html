@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Contador virtual para jugar al Monopoly de mesa desde el celular, en tiempo real.">
+  <meta name="theme-color" content="#0f3d2e">
+  <title>Monopoly · Contador virtual · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="vendor/supabase.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div id="app" class="app" aria-live="polite">
+    <div class="cargando"><span class="ficha-giro" aria-hidden="true"></span>Cargando…</div>
+  </div>
+
+  <div id="hoja" class="hoja-fondo" hidden>
+    <section class="hoja" role="dialog" aria-modal="true" aria-labelledby="hoja-titulo">
+      <div class="hoja-agarre" aria-hidden="true"></div>
+      <header class="hoja-cabecera">
+        <h2 id="hoja-titulo"></h2>
+        <button type="button" class="boton-icono" data-accion="cerrar" aria-label="Cerrar">✕</button>
+      </header>
+      <div id="hoja-cuerpo" class="hoja-cuerpo"></div>
+    </section>
+  </div>
+
+  <div id="escena" class="escena" hidden aria-hidden="true"></div>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+</body>
+</html>

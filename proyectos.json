@@ -5,7 +5,11 @@
       "descripcion": "Gestión integral para restaurantes: mesas, pedidos, cocina, caja y reservas.",
       "url": "https://aramburu-base-de-datos.vercel.app/",
       "estado": "en-vivo",
-      "etiquetas": ["Restaurantes", "POS", "Reservas"],
+      "etiquetas": [
+        "Restaurantes",
+        "POS",
+        "Reservas"
+      ],
       "captura": "capturas/aramburu.jpg"
     },
     {
@@ -13,9 +17,27 @@
       "descripcion": "Búsqueda de empleo con mecánica de swipe y matches inteligentes.",
       "url": "https://tinder-jobs-three.vercel.app/candidate/swipe",
       "estado": "en-vivo",
-      "etiquetas": ["Empleo", "App", "Matching"],
+      "etiquetas": [
+        "Empleo",
+        "App",
+        "Matching"
+      ],
       "captura": "capturas/jobswipe.jpg"
     }
   ],
-  "softwares": []
+  "softwares": [],
+  "hobbies": [
+    {
+      "nombre": "Contador de Monopoly",
+      "descripcion": "Los billetes del Monopoly de mesa en el celular de cada jugador: pagos en tiempo real con animación, vuelto, banca, pozo y modo mesa.",
+      "url": "/monopoly/",
+      "estado": "en-vivo",
+      "etiquetas": [
+        "Juegos",
+        "Tiempo real",
+        "Celular"
+      ],
+      "captura": "capturas/monopoly.jpg"
+    }
+  ]
 }

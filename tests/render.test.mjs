@@ -60,3 +60,11 @@ test('slugify', () => {
   assert.equal(slugify('JobSwipe App'), 'jobswipe-app');
   assert.equal(slugify('Ñandú Éxito!'), 'nandu-exito');
 });
+
+test('ruta interna: link en la misma pestaña; // y \\ se descartan', () => {
+  const html = tarjetaHTML({ nombre: 'x', url: '/monopoly/' });
+  assert.ok(html.startsWith('<a class="tarjeta" href="/monopoly/">'));
+  assert.ok(!html.includes('_blank'));
+  assert.equal(normalizar({ url: '//evil.test' }).url, null);
+  assert.equal(normalizar({ url: '/\\evil.test' }).url, null);
+});

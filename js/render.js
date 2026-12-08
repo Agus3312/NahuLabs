@@ -31,6 +31,8 @@ export function estadoInfo(estado) {
 
 function urlSegura(u) {
   if (typeof u !== 'string') return null;
+  const t = u.trim();
+  if (/^\/(?![\/\\])[^\s]*$/.test(t)) return t; // ruta interna del sitio, p. ej. /monopoly/
   try {
     const x = new URL(u.trim());
     return x.protocol === 'http:' || x.protocol === 'https:' ? x.href : null;
@@ -76,6 +78,7 @@ export function tarjetaHTML(p) {
     `<h2>${escapar(n.nombre)}</h2>` +
     `<p>${escapar(n.descripcion)}</p>` +
     `<ul class="tarjeta-etiquetas">${etiquetas}</ul>`;
+  if (n.url && n.url.startsWith('/')) return `<a class="tarjeta" href="${escapar(n.url)}">${cuerpo}</a>`;
   return n.url
     ? `<a class="tarjeta" href="${escapar(n.url)}" target="_blank" rel="noopener">${cuerpo}</a>`
     : `<div class="tarjeta">${cuerpo}</div>`;
