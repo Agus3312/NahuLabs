@@ -1233,3 +1233,150 @@ button:disabled {
     font-size: 14px;
   }
 }
+
+/* ---------- Fin de partida ---------- */
+
+.final {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  padding-top: 8px;
+  color: #fff;
+  text-align: center;
+}
+
+.final .marca {
+  justify-self: start;
+}
+
+.final-sub {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+}
+
+.final-titulo {
+  font-size: clamp(32px, 9vw, 44px);
+  letter-spacing: -0.02em;
+  animation: latido 0.7s var(--curva) both;
+}
+
+.podio {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), 1fr);
+  width: calc(var(--n, 3) * 33.3%);
+  justify-self: center;
+  align-items: end;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.podio-lugar {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  animation: sube-podio 0.7s var(--curva) both;
+}
+
+.podio-1 { animation-delay: 0.35s; }
+.podio-2 { animation-delay: 0.15s; }
+.podio-3 { animation-delay: 0.5s; }
+
+@keyframes sube-podio {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+.podio-medalla {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.podio-1 .podio-medalla {
+  font-size: 40px;
+}
+
+.podio-nombre {
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.podio-total {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #9ff0c4;
+}
+
+.podio-escalon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  border-radius: 14px 14px 0 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: inset 0 6px 0 var(--c);
+}
+
+.podio-1 .podio-escalon { height: 120px; background: linear-gradient(180deg, #fff3c4, var(--papel)); }
+.podio-2 .podio-escalon { height: 86px; }
+.podio-3 .podio-escalon { height: 62px; }
+
+.resto {
+  margin: 0;
+  padding: 12px 16px 12px 36px;
+  border-radius: var(--radio);
+  background: var(--papel);
+  color: var(--tinta);
+  text-align: left;
+}
+
+.resto li {
+  padding: 6px 0;
+}
+
+.resto li span {
+  display: inline-block;
+  min-width: 60%;
+}
+
+.nota-final {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+}
+
+.lluvia {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lluvia > span {
+  position: absolute;
+  top: -60px;
+  left: var(--x);
+  animation: cae var(--t) linear var(--d) 2 both;
+}
+
+.lluvia .billete {
+  width: 52px;
+}
+
+@keyframes cae {
+  from {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0.8;
+  }
+}

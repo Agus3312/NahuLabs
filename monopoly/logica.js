@@ -358,6 +358,22 @@ export function deshacer(e, movId) {
   return registrar(r, e, { tipo: 'deshacer', ref: movId, transfers: inv, texto: `↩︎ Deshecho: ${m.texto}` }, false);
 }
 
+// Ranking final: más plata primero; los quebrados al final.
+export function ranking(e) {
+  return e.jugadores
+    .map((j) => ({ id: j.id, nombre: j.nombre, color: j.color, total: total(j.billetes), quebrado: !!j.quebrado }))
+    .sort((a, b) => a.quebrado - b.quebrado || b.total - a.total);
+}
+
+export function terminar(e, quien) {
+  if (e.terminada) throw new Error('La partida ya terminó');
+  const r = clonar(e);
+  const rk = ranking(r);
+  r.terminada = { ts: Date.now(), por: quien ?? null, ranking: rk };
+  const ganador = rk[0]?.nombre;
+  return registrar(r, e, { tipo: 'fin', transfers: [], texto: ganador ? `🏆 Fin de la partida: ganó ${ganador}` : 'Fin de la partida' }, false);
+}
+
 export function generarCodigo(rand = Math.random) {
   const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let c = '';

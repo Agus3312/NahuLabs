@@ -31,6 +31,10 @@ function redSupabase() {
       if (error) throw new Error('No se pudo guardar. Revisá internet.');
       return data ?? null;
     },
+    async borrar(codigo) {
+      const { error } = await sb.rpc('monopoly_borrar', { p_codigo: codigo });
+      if (error) throw new Error('No se pudo borrar la partida');
+    },
     suscribir(codigo, alCambiar, alEstado) {
       const canal = sb
         .channel(`monopoly-${codigo}`)
@@ -67,6 +71,10 @@ function redLocal() {
       localStorage.setItem(clave(codigo), JSON.stringify(nueva));
       bc?.postMessage({ codigo, ...nueva });
       return nueva.version;
+    },
+    async borrar(codigo) {
+      await espera();
+      if (leer(codigo)?.estado?.terminada) localStorage.removeItem(clave(codigo));
     },
     suscribir(codigo, alCambiar, alEstado) {
       const fn = (ev) => ev.data?.codigo === codigo && alCambiar({ estado: ev.data.estado, version: ev.data.version });

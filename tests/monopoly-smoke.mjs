@@ -156,6 +156,19 @@ try {
     await m.close();
   });
 
+  await caso('terminar partida: todos ven el podio y se borra', async () => {
+    await sinEscena(a);
+    await sinEscena(b);
+    a.once('dialog', (d) => d.accept());
+    await a.click('[data-accion="menu"]');
+    await a.click('[data-accion="terminar"]');
+    await a.locator('.final-titulo', { hasText: 'Ganó Nahu' }).waitFor({ timeout: 8000 });
+    await b.locator('.final-titulo', { hasText: 'Ganó Nahu' }).waitFor({ timeout: 8000 });
+    await b.waitForTimeout(1500);
+    await foto(b, '07-final');
+    await a.waitForFunction((c) => !localStorage.getItem('monopoly-db:' + c), codigo, { timeout: 10000 });
+  });
+
   await caso('390 px: sin scroll horizontal', async () => {
     const r = await a.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
     assert.ok(r[0] <= r[1], `scrollWidth ${r[0]} > ${r[1]}`);

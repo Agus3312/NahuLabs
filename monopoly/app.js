@@ -135,6 +135,7 @@ async function ejecutar(op, { exito } = {}) {
   document.body.classList.add('ocupado');
   try {
     for (let intento = 0; intento < 6; intento++) {
+      if (S.estado?.terminada) throw new Error('La partida ya terminó');
       const nuevo = op(S.estado); // puede lanzar Error con mensaje para el usuario
       const v = await red.guardar(S.codigo, S.version, nuevo);
       if (v) {
@@ -175,7 +176,7 @@ async function conectar(codigo) {
   const fila = await red.cargar(codigo);
   if (!fila) {
     guardarLocal(claveYo(codigo), null);
-    throw new Error(`No existe la partida ${codigo}`);
+    throw new Error(`No existe la partida ${codigo} (o ya terminó)`);
   }
   S.estado = null;
   S.version = 0;
@@ -225,6 +226,7 @@ function irA(codigo, extra = {}) {
 
 function render() {
   if (!S.codigo || !S.estado) return renderInicio();
+  if (S.estado.terminada) return renderFinal();
   if (S.mesa) return renderMesa();
   if (!yoJugador()) return renderUnirse();
   renderJuego();
@@ -414,6 +416,48 @@ function renderMesa() {
     </div>`;
 }
 
+function renderFinal() {
+  if (hojaActual) cerrarHoja();
+  const rk = S.estado.terminada.ranking || [];
+  const medallas = ['🥇', '🥈', '🥉'];
+  const podio = rk.slice(0, 3);
+  const orden = [1, 0, 2].filter((i) => podio[i]); // 2º, 1º, 3º
+  $app.innerHTML = `
+    <div class="final">
+      <div class="lluvia" aria-hidden="true">${Array.from({ length: 18 }, (_, i) => {
+        const d = L.DENOMINACIONES[i % L.DENOMINACIONES.length];
+        return `<span style="--x:${(i * 37) % 100}%;--d:${(i % 6) * 0.35}s;--t:${3 + (i % 4) * 0.6}s">${billeteHTML(d)}</span>`;
+      }).join('')}</div>
+      ${marcaHTML()}
+      <p class="final-sub">Partida ${esc(S.codigo)} · terminada</p>
+      <h1 class="final-titulo">${podio[0] ? `¡Ganó ${esc(podio[0].nombre)}!` : 'Fin de la partida'}</h1>
+      <ol class="podio" style="--n:${orden.length}">
+        ${orden
+          .map((i) => {
+            const j = podio[i];
+            return `<li class="podio-lugar podio-${i + 1}" style="--c:${j.color}">
+              <span class="podio-medalla" aria-hidden="true">${medallas[i]}</span>
+              <span class="avatar avatar-grande" style="--c:${j.color}" aria-hidden="true">${esc(j.nombre.charAt(0).toUpperCase())}</span>
+              <span class="podio-nombre">${esc(j.nombre)}</span>
+              <span class="podio-total">${$(j.total)}</span>
+              <span class="podio-escalon">${i + 1}º</span>
+            </li>`;
+          })
+          .join('')}
+      </ol>
+      ${
+        rk.length > 3
+          ? `<ol class="resto" start="4">${rk
+              .slice(3)
+              .map((j) => `<li><span>${esc(j.nombre)}${j.quebrado ? ' · quebró' : ''}</span><b>${$(j.total)}</b></li>`)
+              .join('')}</ol>`
+          : ''
+      }
+      <p class="nota-final">La partida se borró del servidor.</p>
+      <button type="button" class="boton boton-principal boton-ancho" data-accion="salir">Jugar otra</button>
+    </div>`;
+}
+
 // ---------- hojas (bottom sheets) ----------
 
 function abrirHoja(datos) {
@@ -573,6 +617,7 @@ function hojaMenu() {
           : '<button type="button" class="menu-item menu-peligro" data-accion="quiebra">💥 Declararme en quiebra</button>'
       }
       <button type="button" class="menu-item" data-accion="salir">🚪 Salir de esta partida</button>
+      <button type="button" class="menu-item menu-peligro" data-accion="terminar">🏁 Terminar partida para todos</button>
     </div>`;
 }
 
@@ -735,6 +780,7 @@ const acciones = {
   },
   salir() {
     cerrarHoja();
+    if (S.estado?.terminada) guardarLocal('monopoly:recientes', leerLocal('monopoly:recientes', []).filter((r) => r.codigo !== S.codigo));
     guardarLocal(claveYo(S.codigo), null);
     desuscribir?.();
     desuscribir = null;
@@ -868,6 +914,15 @@ const acciones = {
   },
   async deshacer(el) {
     await ejecutar((e) => L.deshacer(e, +el.dataset.id), { exito: 'Movimiento deshecho' });
+  },
+  async terminar() {
+    if (!confirm('¿Terminar la partida para todos? Se muestra quién ganó y se borra del servidor.')) return;
+    const codigo = S.codigo;
+    const ok = await ejecutar((e) => L.terminar(e, S.yo));
+    if (!ok) return;
+    vibrar([60, 60, 60, 60, 200]);
+    // Le damos unos segundos al tiempo real para que todos vean el resultado antes de borrar.
+    setTimeout(() => red.borrar(codigo).catch(() => {}), 4000);
   },
   async quiebra() {
     if (!confirm('¿Seguro que querés declararte en quiebra?')) return;

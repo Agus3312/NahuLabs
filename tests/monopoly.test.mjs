@@ -135,3 +135,15 @@ test('muchos pagos al azar nunca dejan billetes negativos ni pierden plata', () 
   }
   assert.equal(dinero(e), esperado);
 });
+
+test('terminar: ranking por plata con quebrados al final y bloquea repetir', () => {
+  let e = partida(3);
+  e = L.pagar(e, { de: 'j1', a: 'j0', monto: 1000 });
+  e = L.declararQuiebra(e, 'j2');
+  e = L.cobrarSalida(e, 'j2');
+  e = L.terminar(e, 'j0');
+  assert.deepEqual(e.terminada.ranking.map((j) => j.id), ['j0', 'j1', 'j2']);
+  assert.equal(e.terminada.ranking[0].total, 16000);
+  assert.match(e.movs.at(-1).texto, /ganó J0/);
+  assert.throws(() => L.terminar(e, 'j0'), /ya terminó/);
+});
