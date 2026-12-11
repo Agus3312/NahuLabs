@@ -26,8 +26,8 @@ test('plazo cuenta meses y semanas completos', () => {
 test('sin rendimiento: reparte lo que falta en partes iguales', () => {
   const r = M.analizar({ objetivo: 1200000_00, fecha: '2026-07-15', inicial: 200000_00, tasa: 0, depositos: [] }, hoy);
   assert.equal(r.meses, 6);
-  assert.equal(r.porMes, Math.ceil(1000000_00 / 6));
-  assert.equal(r.porSemana, Math.ceil(1000000_00 / 25));
+  assert.equal(r.porMes, 166667_00); // redondeado hacia arriba a pesos
+  assert.equal(r.porSemana, 40000_00);
   assert.equal(r.intereses, 0);
   cerca(r.progreso, 200000 / 1200000, 1e-9);
 });

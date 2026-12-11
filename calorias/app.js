@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const form = $('form');
 let actividad = 'ligera';
 
-const radio = (nombre) => form.ownerDocument.querySelector(`input[name="${nombre}"]:checked`)?.value;
+const radio = (nombre) => document.querySelector(`input[name="${nombre}"]:checked`)?.value;
 const marcar = (nombre, valor) => {
   const el = document.querySelector(`input[name="${nombre}"][value="${valor}"]`);
   if (el) el.checked = true;
@@ -47,7 +47,7 @@ function renderActividad() {
       `<button type="button" class="chip" data-actividad="${a.clave}" aria-pressed="${a.clave === actividad}">${a.nombre}</button>`,
   ).join('');
   const a = K.ACTIVIDADES.find((x) => x.clave === actividad);
-  $('detalleActividad').textContent = `${a.detalle}. Multiplica tu basal por ${K.formatearNumero(a.factor, a.factor * 100 % 10 ? 3 : 2).replace(/0$/, '')}.`;
+  $('detalleActividad').textContent = `${a.detalle}. Multiplica tu basal por ${String(a.factor).replace('.', ',')}.`;
 }
 
 function textoObjetivo(r, objetivo) {

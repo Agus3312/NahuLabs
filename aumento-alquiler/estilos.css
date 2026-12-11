@@ -1,0 +1,418 @@
+/* Aumento de alquiler: pared gris azulada, tinta azul noche y el cartel amarillo de inmobiliaria como único protagonista. */
+
+:root {
+  --pared: #eef1f4;
+  --hoja: #ffffff;
+  --tinta: #1f2633;
+  --suave: #556072;
+  --borde: #d3d9e2;
+  --cartel: #f5c518;
+  --cartel-oscuro: #c99c00;
+  --foco: #2156c9;
+  --error: #b42318;
+  --fuente: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--pared);
+  color: var(--tinta);
+  font: 16px/1.45 var(--fuente);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
+  display: grid;
+  gap: 14px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* Cabecera */
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.volver {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid var(--borde);
+  background: var(--hoja);
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: 20px;
+}
+h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Hojas (formulario y fechas) */
+.hoja {
+  background: var(--hoja);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 16px;
+  display: grid;
+  gap: 16px;
+}
+.hoja h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.campo {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.rotulo {
+  padding: 0;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--suave);
+}
+fieldset.campo > .rotulo {
+  margin-bottom: 6px;
+}
+
+input,
+select {
+  font: inherit;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: #f8f9fb;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+}
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: -1px;
+}
+input[aria-invalid='true'] {
+  border-color: var(--error);
+  background: #fff5f4;
+}
+
+.con-signo,
+.con-sufijo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.con-signo > span {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--suave);
+}
+.con-sufijo > span {
+  color: var(--suave);
+  font-weight: 600;
+}
+.monto {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  padding: 8px 12px;
+}
+.error {
+  color: var(--error);
+  font-size: 14px;
+}
+
+/* Botones segmentados */
+.segmentos {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  background: var(--pared);
+  border-radius: 12px;
+}
+.segmentos button {
+  font: 600 14px/1.15 var(--fuente);
+  min-height: 46px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--suave);
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+.segmentos button small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.segmentos button[aria-pressed='true'] {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.panel {
+  display: grid;
+  gap: 10px;
+}
+.meses {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+}
+.mes {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--suave);
+}
+.mes input {
+  text-align: right;
+  font-weight: 700;
+  padding: 10px 8px;
+}
+.con-sufijo input {
+  text-align: right;
+  font-weight: 700;
+}
+#panelTotal .con-sufijo input {
+  max-width: 140px;
+}
+.dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.nota {
+  margin: 0;
+  font-size: 14px;
+  color: var(--suave);
+}
+
+/* El cartel: la pieza memorable */
+.cartel {
+  position: relative;
+  background: var(--cartel);
+  color: var(--tinta);
+  border-radius: 6px;
+  padding: 22px 22px 18px;
+  box-shadow: 0 0 0 3px var(--tinta) inset, 0 10px 0 -4px var(--cartel-oscuro);
+  margin-bottom: 6px;
+}
+.cartel::before,
+.cartel::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tinta);
+  opacity: 0.85;
+}
+.cartel::before {
+  left: 12px;
+}
+.cartel::after {
+  right: 12px;
+}
+.cartel p {
+  margin: 0;
+}
+.cartel-rotulo {
+  font-size: 15px;
+  font-weight: 700;
+}
+.cartel-monto {
+  font-size: clamp(40px, 13vw, 60px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0 10px !important;
+  overflow-wrap: anywhere;
+}
+.cartel-linea {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.cartel-chico {
+  margin-top: 8px !important;
+  font-size: 14px;
+  max-width: 46ch;
+}
+.copiar {
+  margin-top: 14px;
+  font: 700 15px var(--fuente);
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 2px solid var(--tinta);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.copiar:active {
+  background: #0000000f;
+}
+.cartel-vacio {
+  background: var(--hoja);
+  box-shadow: 0 0 0 2px var(--borde) inset;
+}
+.cartel-vacio::before,
+.cartel-vacio::after {
+  background: var(--borde);
+}
+.cartel-vacio p {
+  font-weight: 600;
+}
+
+/* Fechas */
+.proximo {
+  margin: 0;
+  font-size: 17px;
+}
+.linea {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  border-left: 2px solid var(--borde);
+  margin-left: 6px;
+}
+.linea li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  padding: 8px 0 8px 18px;
+  font-variant-numeric: tabular-nums;
+}
+.linea li::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 14px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--hoja);
+  border: 2px solid var(--borde);
+}
+.linea li > span:first-child {
+  min-width: 76px;
+  color: var(--suave);
+  font-size: 14px;
+}
+.linea em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--suave);
+}
+.linea .hecho {
+  color: var(--suave);
+}
+.linea .hecho::before {
+  background: var(--borde);
+}
+.linea .proximo {
+  font-size: inherit;
+  font-weight: 700;
+}
+.linea .proximo::before {
+  background: var(--cartel);
+  border-color: var(--tinta);
+}
+.linea .proximo em {
+  background: var(--cartel);
+  color: var(--tinta);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.linea .fin::before {
+  border-radius: 2px;
+  background: var(--tinta);
+  border-color: var(--tinta);
+}
+
+/* Ley */
+.ley {
+  background: var(--hoja);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 0 16px;
+}
+.ley summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ley p {
+  margin: 0 0 12px;
+}
+
+.pie {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--suave);
+}
+.pie a {
+  color: var(--tinta);
+}
+
+@media (max-width: 380px) {
+  .segmentos button {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cartel-monto {
+    transition: color 0.15s;
+  }
+}

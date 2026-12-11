@@ -146,7 +146,9 @@ document.addEventListener('click', (ev) => {
   }
 });
 
-$('form').addEventListener('input', calcular);
+$('form').addEventListener('input', (ev) => {
+  if (ev.target.name !== 'modo') calcular();
+});
 $('form').addEventListener('change', (ev) => {
   if (ev.target.name === 'modo') {
     // Al cambiar de modo, el resultado anterior pasa a ser la entrada: misma persona, otra pregunta.

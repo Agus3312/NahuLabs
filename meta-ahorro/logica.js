@@ -76,6 +76,9 @@ export function ahorrado(meta) {
   return Math.max((meta.inicial || 0) + (meta.depositos || []).reduce((s, d) => s + d.monto, 0), 0);
 }
 
+// Redondea hacia arriba a pesos enteros (nadie deposita centavos).
+const aPesos = (c) => Math.ceil(Math.round(c) / 100) * 100;
+
 // Resumen completo de una meta a la fecha `hoy`.
 export function analizar(meta, hoy = new Date()) {
   const fecha = aFecha(meta.fecha);
@@ -84,10 +87,10 @@ export function analizar(meta, hoy = new Date()) {
   const saldo = ahorrado(meta);
   const p = plazo(hoy, fecha);
   const falta = Math.max(meta.objetivo - saldo, 0);
-  const porMes = Math.ceil(aporteNecesario(meta.objetivo, saldo, p.meses, tasa));
-  const porSemana = Math.ceil(aporteNecesario(meta.objetivo, saldo, p.semanas, tasaSemanal(tasa)));
+  const porMes = aPesos(aporteNecesario(meta.objetivo, saldo, p.meses, tasa));
+  const porSemana = aPesos(aporteNecesario(meta.objetivo, saldo, p.semanas, tasaSemanal(tasa)));
   const totalAportado = porMes * p.meses;
-  const intereses = p.meses > 0 ? Math.max(Math.round(valorFuturo(saldo, porMes, p.meses, tasa) - saldo - totalAportado), 0) : 0;
+  const intereses = p.meses > 0 ? Math.max(Math.round((valorFuturo(saldo, porMes, p.meses, tasa) - saldo - totalAportado) / 100) * 100, 0) : 0;
   const crecimientoSolo = Math.round(saldo * (1 + tasa) ** p.meses - saldo);
   return {
     saldo,

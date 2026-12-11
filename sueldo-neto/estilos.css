@@ -32,6 +32,7 @@ body {
   margin: 0 auto;
   padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 
@@ -81,7 +82,7 @@ body {
 .caja-monto:focus-within { border-color: var(--verde); }
 .signo { font-size: 30px; font-weight: 300; color: var(--suave); }
 .caja-monto input {
-  flex: 1; min-width: 0;
+  flex: 1; min-width: 0; width: 100%;
   border: 0; background: transparent; outline: none;
   font: inherit; font-size: 38px; font-weight: 700; letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums; color: var(--tinta);
@@ -105,15 +106,14 @@ body {
   --diente: 9px;
   position: relative;
   background: var(--papel);
-  border: 1px solid var(--linea);
-  border-bottom: 0;
   border-radius: 6px 6px 0 0;
+  filter: drop-shadow(0 0 0.6px #9fab9a) drop-shadow(0 2px 3px rgba(29, 38, 33, 0.07));
   padding: 20px 18px 26px;
   margin-bottom: var(--diente);
 }
 .recibo::after {
   content: "";
-  position: absolute; left: -1px; right: -1px; bottom: calc(-1 * var(--diente));
+  position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--diente));
   height: var(--diente);
   background:
     linear-gradient(-45deg, transparent 6px, var(--papel) 6px) 0 0 / 12px 100%,

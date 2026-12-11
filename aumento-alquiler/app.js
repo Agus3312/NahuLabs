@@ -44,7 +44,7 @@ function cargar() {
 function renderPeriodos() {
   $('periodos').innerHTML = A.PERIODOS.map(
     (p) =>
-      `<button type="button" data-periodo="${p.meses}" aria-pressed="${p.meses === estado.periodo}">${p.nombre}<small>${p.meses} meses</small></button>`,
+      `<button type="button" data-periodo="${p.meses}" aria-pressed="${p.meses === estado.periodo}">${p.meses} meses<small>${p.nombre.toLowerCase()}</small></button>`,
   ).join('');
 }
 
