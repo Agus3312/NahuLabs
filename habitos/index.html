@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Tildá tus hábitos día por día en una grilla semanal. Rachas, mejor racha y porcentaje del mes. Todo queda en tu teléfono.">
+  <meta name="theme-color" content="#f4f7f2">
+  <title>Hábitos de la semana · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1 class="titulo">Hábitos de la semana</h1>
+    </header>
+
+    <section class="hoja" aria-labelledby="etiquetaSemana">
+      <nav class="semana" aria-label="Cambiar de semana">
+        <button type="button" class="flecha" data-accion="semana-anterior" aria-label="Semana anterior">‹</button>
+        <div class="semana-centro">
+          <h2 id="etiquetaSemana" class="semana-rango">Esta semana</h2>
+          <button type="button" id="irHoy" class="ir-hoy" data-accion="ir-hoy" hidden>Volver a esta semana</button>
+        </div>
+        <button type="button" class="flecha" data-accion="semana-siguiente" aria-label="Semana siguiente">›</button>
+      </nav>
+
+      <div class="dias" id="dias" aria-hidden="true"></div>
+
+      <ul class="lista" id="lista" aria-live="polite"></ul>
+
+      <div id="vacio" class="vacio" hidden>
+        <p>Anotá algo que quieras hacer seguido. Después tildás cada día que lo cumplas.</p>
+        <p class="sugerencias-titulo">Para arrancar rápido:</p>
+        <div class="sugerencias" id="sugerencias"></div>
+      </div>
+
+      <form id="form" class="nuevo" autocomplete="off">
+        <label class="sr" for="nombre">Nuevo hábito</label>
+        <input id="nombre" type="text" maxlength="40" placeholder="Nuevo hábito, ej: leer 20 min" enterkeyhint="done">
+        <button type="submit" class="boton">Agregar</button>
+      </form>
+      <p id="aviso" class="aviso" role="status"></p>
+    </section>
+
+    <section class="resumen" id="resumen" aria-live="polite"></section>
+
+    <section class="herramientas" aria-label="Copia de seguridad y orden">
+      <button type="button" class="boton-sec" data-accion="editar" id="botonEditar" aria-pressed="false">Ordenar o borrar</button>
+      <button type="button" class="boton-sec" data-accion="exportar">Exportar copia</button>
+      <label class="boton-sec" for="archivo">Importar copia</label>
+      <input id="archivo" class="sr" type="file" accept="application/json,.json">
+    </section>
+
+    <p class="pie">Tus hábitos se guardan solo en este navegador: exportá una copia si cambiás de teléfono. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+</body>
+</html>

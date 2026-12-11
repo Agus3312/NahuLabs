@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Pasá tu sueldo bruto a neto (o al revés): jubilación, PAMI, obra social, cuota sindical y tope de aportes vigente en Argentina.">
+  <meta name="theme-color" content="#eef1ea">
+  <title>Sueldo bruto a neto · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1 class="titulo">Sueldo bruto a neto</h1>
+    </header>
+
+    <form id="form" class="entrada" autocomplete="off">
+      <div class="modos" role="radiogroup" aria-label="Qué dato tenés">
+        <label class="modo"><input type="radio" name="modo" value="bruto" checked><span>Sé mi bruto</span></label>
+        <label class="modo"><input type="radio" name="modo" value="neto"><span>Quiero cobrar en mano</span></label>
+      </div>
+
+      <label class="campo-monto">
+        <span id="etiquetaMonto">Sueldo bruto mensual</span>
+        <span class="caja-monto">
+          <span class="signo" aria-hidden="true">$</span>
+          <input id="monto" type="text" inputmode="decimal" value="1.200.000" aria-describedby="ayudaMonto">
+        </span>
+        <small id="ayudaMonto" class="ayuda">Lo remunerativo del mes: básico, antigüedad, presentismo, horas extra.</small>
+      </label>
+
+      <div class="sindical">
+        <label class="interruptor">
+          <input id="conSindical" type="checkbox">
+          <span>Estoy afiliado al sindicato</span>
+        </label>
+        <label class="porcentaje" id="cajaSindical" hidden>
+          <span class="sr">Cuota sindical</span>
+          <input id="sindical" type="text" inputmode="decimal" value="2" aria-label="Porcentaje de cuota sindical">
+          <span aria-hidden="true">% del bruto</span>
+        </label>
+      </div>
+    </form>
+
+    <section id="recibo" class="recibo" aria-live="polite" aria-atomic="true"></section>
+
+    <div class="acciones">
+      <button type="button" class="boton" data-accion="copiar">Copiar el detalle</button>
+      <button type="button" class="boton secundario" data-accion="link">Copiar link</button>
+      <span id="aviso" class="aviso" role="status"></span>
+    </div>
+
+    <section class="notas">
+      <p><strong>No incluye Impuesto a las Ganancias.</strong> Si tu sueldo pasa el mínimo no imponible, tu empleador te retiene además Ganancias y el neto real es menor.</p>
+      <p>Jubilación, PAMI y obra social se calculan hasta el tope de la base imponible: <span id="tope" class="num"></span> (<span id="norma"></span>). La cuota sindical va sobre todo el bruto. Algunos convenios suman otros descuentos (seguro de vida, aporte solidario), y lo no remunerativo no lleva aportes.</p>
+      <p class="vigencia">Datos vigentes a <span id="vigencia"></span>. Es una estimación: el recibo oficial es el que manda.</p>
+    </section>
+
+    <p class="pie">Pedí aumento sabiendo cuánto te llega. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+</body>
+</html>

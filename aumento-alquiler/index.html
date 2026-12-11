@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Calculá cuánto vas a pagar de alquiler después del ajuste: por IPC mes a mes, por un porcentaje total o por ICL. Y cuándo te toca el próximo aumento.">
+  <meta name="theme-color" content="#eef1f4">
+  <title>Aumento de alquiler · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1>Aumento de alquiler</h1>
+    </header>
+
+    <form id="form" class="hoja" autocomplete="off">
+      <label class="campo">
+        <span class="rotulo">Alquiler que pagás hoy</span>
+        <span class="con-signo">
+          <span aria-hidden="true">$</span>
+          <input id="monto" class="monto" type="text" inputmode="decimal" value="500.000" aria-describedby="errMonto">
+        </span>
+        <small id="errMonto" class="error" hidden>Cargá un monto, por ejemplo 450.000.</small>
+      </label>
+
+      <fieldset class="campo">
+        <legend class="rotulo">Se ajusta cada</legend>
+        <div class="segmentos" id="periodos" role="group" aria-label="Frecuencia de ajuste"></div>
+      </fieldset>
+
+      <fieldset class="campo">
+        <legend class="rotulo">Según</legend>
+        <div class="segmentos" id="modos" role="group" aria-label="Índice de ajuste">
+          <button type="button" data-modo="ipc" aria-pressed="true">IPC mes a mes</button>
+          <button type="button" data-modo="total" aria-pressed="false">% total</button>
+          <button type="button" data-modo="icl" aria-pressed="false">ICL</button>
+        </div>
+      </fieldset>
+
+      <div id="panelIpc" class="panel">
+        <div id="meses" class="meses"></div>
+        <p class="nota">Inflación mensual del INDEC de los meses previos al ajuste (los que diga tu contrato). Vienen cargados con 2% de ejemplo: cambialos por los reales.</p>
+      </div>
+
+      <div id="panelTotal" class="panel" hidden>
+        <label class="campo">
+          <span class="rotulo">Aumento total del período</span>
+          <span class="con-sufijo">
+            <input id="total" type="text" inputmode="decimal" value="10">
+            <span aria-hidden="true">%</span>
+          </span>
+        </label>
+        <p class="nota">Si tu contrato fija un porcentaje, o si ya sabés el acumulado.</p>
+      </div>
+
+      <div id="panelIcl" class="panel" hidden>
+        <div class="dos">
+          <label class="campo">
+            <span class="rotulo">ICL al inicio</span>
+            <input id="icl0" type="text" inputmode="decimal" placeholder="ej: 19,4527">
+          </label>
+          <label class="campo">
+            <span class="rotulo">ICL al ajuste</span>
+            <input id="icl1" type="text" inputmode="decimal" placeholder="ej: 21,8800">
+          </label>
+        </div>
+        <p class="nota">Los publica el BCRA día por día (buscá “Índice para Contratos de Locación”). Usá el valor de la fecha de inicio o del último ajuste, y el de la fecha del ajuste nuevo.</p>
+      </div>
+    </form>
+
+    <section id="cartel" class="cartel" aria-live="polite"></section>
+
+    <section class="hoja fechas" aria-labelledby="tituloFechas">
+      <h2 id="tituloFechas">¿Cuándo te toca?</h2>
+      <div class="dos">
+        <label class="campo">
+          <span class="rotulo">Empezó el contrato</span>
+          <input id="inicio" type="date">
+        </label>
+        <label class="campo">
+          <span class="rotulo">Dura</span>
+          <select id="duracion">
+            <option value="12">1 año</option>
+            <option value="24" selected>2 años</option>
+            <option value="36">3 años</option>
+          </select>
+        </label>
+      </div>
+      <div id="calendario" aria-live="polite"></div>
+    </section>
+
+    <details class="ley">
+      <summary>¿Qué dice la ley hoy?</summary>
+      <p>Desde el DNU 70/2023 (29 de diciembre de 2023) no hay una fórmula obligatoria: el índice, cada cuánto se ajusta y la moneda los pactan las partes. Lo más común en vivienda es ajustar cada 3 o 4 meses por IPC o por ICL. Manda lo que firmaste.</p>
+      <p>Los contratos firmados antes siguen con su regla hasta que terminan: los de la Ley 27.551 (julio 2020 a octubre 2023) ajustan una vez por año por ICL; los de la Ley 27.737 (octubre a diciembre 2023), cada 6 meses.</p>
+      <p class="nota">Normativa revisada a diciembre de 2026.</p>
+    </details>
+
+    <p class="pie">Es una estimación: revisá la cláusula de ajuste de tu contrato. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+</body>
+</html>

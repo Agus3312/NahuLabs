@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Pomodoro: temporizador de 25 minutos de foco y 5 de descanso, con descanso largo cada 4, lista de tareas y conteo de pomodoros del día.">
+  <meta name="theme-color" content="#f6e9e3">
+  <title>Pomodoro · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body data-fase="foco">
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1>Pomodoro</h1>
+      <p class="hoy" id="hoy" aria-live="polite"><strong>0</strong> hoy</p>
+    </header>
+
+    <div class="fases" role="tablist" aria-label="Fase">
+      <button type="button" role="tab" data-accion="fase" data-fase="foco" aria-selected="true">Foco</button>
+      <button type="button" role="tab" data-accion="fase" data-fase="corto" aria-selected="false">Descanso</button>
+      <button type="button" role="tab" data-accion="fase" data-fase="largo" aria-selected="false">Largo</button>
+    </div>
+
+    <section class="reloj" aria-label="Temporizador">
+      <div class="dial">
+        <svg class="dial-svg" viewBox="0 0 200 200" aria-hidden="true">
+          <g id="marcas" class="marcas"></g>
+          <circle class="pista" cx="100" cy="100" r="84"></circle>
+          <circle id="arco" class="arco" cx="100" cy="100" r="84" pathLength="1000"></circle>
+        </svg>
+        <div class="dial-centro">
+          <span id="tiempo" class="tiempo" role="timer" aria-live="off">25:00</span>
+          <span id="estadoTexto" class="estado-texto">Listo para arrancar</span>
+        </div>
+      </div>
+
+      <p id="enCurso" class="en-curso"></p>
+
+      <div class="controles">
+        <button type="button" class="ctrl ctrl-chico" data-accion="reiniciar" aria-label="Reiniciar la fase">↺</button>
+        <button type="button" class="ctrl ctrl-principal" id="botonPrincipal" data-accion="alternar">Arrancar</button>
+        <button type="button" class="ctrl ctrl-chico" data-accion="saltear" aria-label="Saltear a la siguiente fase">⏭</button>
+      </div>
+
+      <div class="ciclo">
+        <ol id="tomates" class="tomates" aria-hidden="true"></ol>
+        <p id="cicloTexto" class="ciclo-texto" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="bloque" aria-labelledby="tituloTareas">
+      <div class="bloque-cabeza">
+        <h2 id="tituloTareas">Tareas</h2>
+        <button type="button" class="enlace" data-accion="limpiar" id="botonLimpiar" hidden>Borrar hechas</button>
+      </div>
+      <form id="formTarea" class="fila" autocomplete="off">
+        <label class="oculto" for="textoTarea">Nueva tarea</label>
+        <input id="textoTarea" type="text" maxlength="80" placeholder="¿En qué vas a trabajar?" enterkeyhint="done">
+        <button type="submit" class="boton">Sumar</button>
+      </form>
+      <ul id="tareas" class="tareas" aria-live="polite"></ul>
+    </section>
+
+    <details class="bloque ajustes">
+      <summary>Ajustes de tiempo</summary>
+      <form id="formAjustes" class="grilla-ajustes">
+        <label><span>Foco</span><span class="con-unidad"><input name="foco" type="number" inputmode="numeric" min="1" max="180"> min</span></label>
+        <label><span>Descanso</span><span class="con-unidad"><input name="corto" type="number" inputmode="numeric" min="1" max="60"> min</span></label>
+        <label><span>Descanso largo</span><span class="con-unidad"><input name="largo" type="number" inputmode="numeric" min="1" max="90"> min</span></label>
+        <label><span>Largo cada</span><span class="con-unidad"><input name="cada" type="number" inputmode="numeric" min="1" max="12"> focos</span></label>
+        <label class="check"><input name="auto" type="checkbox"> Arrancar la siguiente fase sola</label>
+        <label class="check"><input name="sonido" type="checkbox"> Sonar al terminar</label>
+        <div class="ajustes-pie">
+          <button type="button" class="enlace" data-accion="probar-sonido">Probar sonido</button>
+          <button type="button" class="enlace" data-accion="ajustes-base">Volver a 25/5/15</button>
+        </div>
+      </form>
+    </details>
+
+    <p class="pie">El tiempo sigue aunque cambies de pestaña. Se guarda en este dispositivo. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+</body>
+</html>

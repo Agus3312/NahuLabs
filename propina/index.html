@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Propina y cuenta del bar: sumá la propina y el cubierto, dividí entre todos y redondeá a $100, $500 o $1000 para saber cuánto pone cada uno y cuánto sobra.">
+  <meta name="theme-color" content="#dde6dc">
+  <title>Propina y cuenta del bar · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1 class="titulo">Propina y cuenta del bar</h1>
+    </header>
+
+    <form id="form" class="mesa" autocomplete="off">
+      <label class="renglon renglon-cuenta" for="consumo">
+        <span>¿Cuánto dice la cuenta?</span>
+        <span class="monto-caja">
+          <span class="signo" aria-hidden="true">$</span>
+          <input id="consumo" type="text" inputmode="decimal" placeholder="0" aria-describedby="errorConsumo">
+        </span>
+      </label>
+      <p id="errorConsumo" class="error" hidden>Escribí un monto, por ejemplo 48.600 o 48600,50.</p>
+
+      <div class="renglon">
+        <span id="lblPropina">Propina</span>
+        <div class="segmentos" role="group" aria-labelledby="lblPropina" data-grupo="pct">
+          <button type="button" data-pct="0" aria-pressed="false">0%</button>
+          <button type="button" data-pct="10" aria-pressed="true">10%</button>
+          <button type="button" data-pct="15" aria-pressed="false">15%</button>
+          <button type="button" data-pct="20" aria-pressed="false">20%</button>
+        </div>
+      </div>
+
+      <div class="renglon">
+        <label for="personas" id="lblPersonas">Somos</label>
+        <div class="paso">
+          <button type="button" data-accion="menos" aria-label="Una persona menos">−</button>
+          <input id="personas" type="text" inputmode="numeric" value="4" maxlength="2" aria-labelledby="lblPersonas">
+          <button type="button" data-accion="mas" aria-label="Una persona más">+</button>
+        </div>
+      </div>
+
+      <div class="renglon">
+        <span id="lblRedondeo">Cada uno redondea a</span>
+        <div class="segmentos" role="group" aria-labelledby="lblRedondeo" data-grupo="multiplo">
+          <button type="button" data-multiplo="0" aria-pressed="false" aria-label="Sin redondear">Justo</button>
+          <button type="button" data-multiplo="10000" aria-pressed="false">$100</button>
+          <button type="button" data-multiplo="50000" aria-pressed="true">$500</button>
+          <button type="button" data-multiplo="100000" aria-pressed="false">$1000</button>
+        </div>
+      </div>
+
+      <label class="renglon" for="cubierto">
+        <span>Cubierto por persona <small>si no está en la cuenta</small></span>
+        <span class="monto-caja chica">
+          <span class="signo" aria-hidden="true">$</span>
+          <input id="cubierto" type="text" inputmode="decimal" placeholder="0">
+        </span>
+      </label>
+    </form>
+
+    <section id="ticket" class="ticket" aria-live="polite" aria-atomic="true">
+      <p class="vacio">Escribí el total de la cuenta y acá ves cuánto pone cada uno.</p>
+    </section>
+
+    <p class="pie">La propina se calcula sobre lo consumido, no sobre el cubierto. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Respiración guiada: caja 4-4-4-4, 4-7-8 y coherente 5-5, con un círculo que te marca cuándo inhalar, retener y exhalar.">
+  <meta name="theme-color" content="#eaf1ef">
+  <title>Respiración guiada · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1 class="titulo">Respiración guiada</h1>
+    </header>
+
+    <div class="patrones" role="radiogroup" aria-label="Ejercicio" id="patrones"></div>
+
+    <section class="escenario" aria-labelledby="fase">
+      <svg class="figura" id="figura" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+        <g id="tramos"></g>
+        <circle id="disco" class="disco" cx="150" cy="150" r="44"></circle>
+        <circle id="punto" class="punto" cx="150" cy="14" r="7"></circle>
+      </svg>
+      <div class="centro">
+        <p class="fase" id="fase">Listo</p>
+        <p class="cuenta" id="cuenta" aria-hidden="true"></p>
+        <p class="detalle" id="detalle">Tocá Empezar cuando quieras</p>
+      </div>
+    </section>
+
+    <p class="estado" id="estado"></p>
+
+    <div class="mandos">
+      <button type="button" class="boton principal" id="principal" data-accion="principal">Empezar</button>
+      <button type="button" class="boton secundario" id="terminar" data-accion="terminar" hidden>Terminar</button>
+    </div>
+
+    <ol class="pasos" id="pasos" aria-label="Pasos del ejercicio"></ol>
+    <p class="nota" id="nota"></p>
+
+    <fieldset class="ajustes">
+      <legend>Duración</legend>
+      <div class="duraciones" id="duraciones" role="radiogroup" aria-label="Duración de la sesión"></div>
+    </fieldset>
+
+    <label class="interruptor">
+      <input type="checkbox" id="vibrar">
+      <span>Vibrar en cada cambio de fase</span>
+    </label>
+    <p class="nota chica" id="sinVibrar" hidden>Este navegador no deja vibrar (pasa en iPhone). Guiate por el círculo y el texto.</p>
+
+    <p class="sr" id="anuncio" aria-live="polite" aria-atomic="true"></p>
+
+    <p class="pie">Si te mareás, cortá y respirá normal. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+</body>
+</html>

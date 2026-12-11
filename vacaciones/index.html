@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Cuántos días de vacaciones te tocan según la Ley de Contrato de Trabajo, cuánto cobrás (sueldo/25) y hasta cuándo te las tienen que avisar.">
+  <meta name="theme-color" content="#e9f3f1">
+  <title>Días de vacaciones · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1 class="titulo">Días de vacaciones</h1>
+    </header>
+
+    <form id="form" class="formulario" autocomplete="off">
+      <div class="fila">
+        <label class="campo">
+          <span>Entraste a trabajar el</span>
+          <input id="ingreso" type="date" required>
+        </label>
+        <label class="campo">
+          <span>Vacaciones del año</span>
+          <select id="anio"></select>
+        </label>
+      </div>
+      <div class="fila">
+        <label class="campo">
+          <span>Sueldo bruto mensual</span>
+          <input id="sueldo" type="text" inputmode="decimal" placeholder="$ 0">
+        </label>
+        <label class="campo">
+          <span>Empezás el</span>
+          <input id="inicio" type="date">
+        </label>
+      </div>
+      <details class="mas" id="mas">
+        <summary>Entraste este año o tuviste licencias largas</summary>
+        <div class="mas-cuerpo">
+          <div class="campo">
+            <span id="etqJornada">Trabajás de</span>
+            <div class="segmentado" role="group" aria-labelledby="etqJornada">
+              <button type="button" data-jornada="lv" aria-pressed="true">Lunes a viernes</button>
+              <button type="button" data-jornada="ls" aria-pressed="false">Lunes a sábado</button>
+            </div>
+          </div>
+          <label class="campo">
+            <span>Días que trabajaste en el año (opcional)</span>
+            <input id="trabajados" type="text" inputmode="numeric" placeholder="Todos los hábiles" aria-describedby="ayudaTrabajados">
+            <small id="ayudaTrabajados" class="ayuda">Si no lo cargás, contamos todos los días hábiles desde que entraste. Feriados no se descuentan.</small>
+          </label>
+        </div>
+      </details>
+    </form>
+
+    <section id="resultado" class="resultado" aria-live="polite"></section>
+
+    <section id="plata" class="bloque" hidden>
+      <h2>Lo que cobrás</h2>
+      <dl class="cuentas" id="cuentas"></dl>
+      <p class="ayuda">Montos brutos, antes de descuentos. Se pagan antes de salir, no con el sueldo del mes.</p>
+    </section>
+
+    <section id="plazos" class="bloque" hidden>
+      <h2>Plazos</h2>
+      <ul class="plazos" id="listaPlazos"></ul>
+    </section>
+
+    <p class="pie">Datos vigentes a diciembre de 2026 (LCT con la Ley 27.802). Tu convenio puede darte más. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Calculá tu IMC con la categoría de la OMS, tu metabolismo basal (Mifflin-St Jeor) y cuántas calorías por día necesitás para mantener, bajar o subir de peso.">
+  <meta name="theme-color" content="#edf2ea">
+  <title>Calorías y peso · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1 class="titulo">Calorías y peso</h1>
+    </header>
+
+    <form id="form" class="datos-form" autocomplete="off" novalidate>
+      <fieldset class="segmentos" id="grupoSexo">
+        <legend>Sexo biológico <span class="leve">(cambia la fórmula)</span></legend>
+        <label><input type="radio" name="sexo" value="mujer" checked><span>Mujer</span></label>
+        <label><input type="radio" name="sexo" value="hombre"><span>Hombre</span></label>
+      </fieldset>
+
+      <div class="medidas">
+        <label class="campo">
+          <span>Edad</span>
+          <span class="con-unidad"><input id="edad" type="text" inputmode="numeric" value="30" aria-describedby="errEdad"><i>años</i></span>
+        </label>
+        <label class="campo">
+          <span>Altura</span>
+          <span class="con-unidad"><input id="altura" type="text" inputmode="decimal" value="165" aria-describedby="errAltura"><i>cm</i></span>
+        </label>
+        <label class="campo">
+          <span>Peso</span>
+          <span class="con-unidad"><input id="peso" type="text" inputmode="decimal" value="65" aria-describedby="errPeso"><i>kg</i></span>
+        </label>
+      </div>
+      <p class="error" id="errores" role="alert" hidden></p>
+
+      <fieldset class="actividad">
+        <legend>¿Cuánto te movés en una semana normal?</legend>
+        <div id="opcionesActividad" class="chips"></div>
+        <p id="detalleActividad" class="leve"></p>
+      </fieldset>
+    </form>
+
+    <section id="resultado" class="resultado" aria-live="polite">
+      <fieldset class="objetivos" id="grupoObjetivo">
+        <legend class="sr">Tu objetivo</legend>
+        <label><input type="radio" name="objetivo" value="mantener" checked><span>Mantener</span></label>
+        <label><input type="radio" name="objetivo" value="bajar"><span>Bajar</span></label>
+        <label><input type="radio" name="objetivo" value="subir"><span>Subir</span></label>
+      </fieldset>
+      <div id="cifra" class="cifra"></div>
+      <dl id="base" class="base"></dl>
+    </section>
+
+    <section id="seccionImc" class="imc" aria-live="polite"></section>
+
+    <p class="aviso-salud">Son estimaciones con fórmulas generales: no tienen en cuenta tu composición corporal, embarazo, lactancia ni condiciones de salud. No reemplazan la consulta con un profesional de la salud o de la nutrición.</p>
+
+    <p class="pie">Se guarda solo en este dispositivo. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+</body>
+</html>

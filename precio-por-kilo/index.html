@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Compará presentaciones de un mismo producto y mirá cuál sale más barata por kilo, litro o unidad, y cuánto ahorrás.">
+  <meta name="theme-color" content="#e6e9e4">
+  <title>Precio por kilo · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1 class="titulo">Precio por kilo</h1>
+    </header>
+
+    <section id="resultado" class="resultado" aria-live="polite" aria-label="Resultado de la comparación"></section>
+
+    <section class="carga" aria-labelledby="tituloCarga">
+      <div class="carga-cabeza">
+        <h2 id="tituloCarga">Lo que ves en la góndola</h2>
+        <button type="button" class="enlace" data-accion="vaciar">Empezar de cero</button>
+      </div>
+      <p id="notaEjemplo" class="nota" hidden>Son números de ejemplo: cambialos por los de tu súper.</p>
+      <ol id="opciones" class="opciones"></ol>
+      <button type="button" class="boton-agregar" data-accion="agregar">Agregar otra opción</button>
+    </section>
+
+    <p class="pie">Para promos tipo 3×2, poné cuántos paquetes te llevás y lo que pagás en total. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+</body>
+</html>

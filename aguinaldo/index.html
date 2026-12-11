@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Calculá tu aguinaldo (SAC): 50% del mejor sueldo del semestre, proporcional si entraste o saliste, con neto aproximado y fecha límite de pago.">
+  <meta name="theme-color" content="#e8edf1">
+  <title>Calculadora de aguinaldo · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1 class="titulo">Calculadora de aguinaldo</h1>
+    </header>
+
+    <form id="form" class="datos-entrada" autocomplete="off">
+      <fieldset class="campo">
+        <legend>Semestre</legend>
+        <div class="semestre">
+          <div class="segmentos" role="group" aria-label="Semestre">
+            <button type="button" class="segmento" data-semestre="1" aria-pressed="false">1º <small>ene–jun</small></button>
+            <button type="button" class="segmento" data-semestre="2" aria-pressed="false">2º <small>jul–dic</small></button>
+          </div>
+          <label class="anio">
+            <span class="sr">Año</span>
+            <select id="anio"></select>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="campo">
+        <span>Mejor sueldo bruto del semestre</span>
+        <span class="con-signo">
+          <span aria-hidden="true">$</span>
+          <input id="sueldo" type="text" inputmode="decimal" placeholder="0" aria-describedby="ayudaSueldo">
+        </span>
+        <small id="ayudaSueldo" class="nota">El más alto de los 6 meses, con horas extra y comisiones. Sin descuentos.</small>
+      </label>
+
+      <details id="fechas" class="fechas">
+        <summary>Entré o salí durante el semestre</summary>
+        <div class="fila">
+          <label class="campo">
+            <span>Fecha de ingreso</span>
+            <input id="ingreso" type="date">
+          </label>
+          <label class="campo">
+            <span>Fecha de egreso</span>
+            <input id="egreso" type="date">
+          </label>
+        </div>
+        <small class="nota">Dejá vacío lo que no aplique. Si trabajaste todo el semestre, no hace falta completar nada.</small>
+      </details>
+    </form>
+
+    <section id="recibo" class="recibo" aria-live="polite" aria-label="Resultado"></section>
+
+    <p class="pie">Estimación según LCT arts. 121–122 (Ley 27.073). El neto no incluye Ganancias ni cuota sindical. Datos vigentes a diciembre 2026. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+</body>
+</html>

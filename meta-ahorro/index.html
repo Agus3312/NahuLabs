@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="¿Cuánto tenés que guardar por mes o por semana para juntar la plata que querés para una fecha? Con rendimiento mensual opcional y registro de depósitos.">
+  <meta name="theme-color" content="#e9f1ec">
+  <title>Meta de ahorro · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1 class="titulo">Meta de ahorro</h1>
+    </header>
+
+    <nav class="metas" aria-label="Tus metas">
+      <div id="listaMetas" class="metas-lista" role="tablist"></div>
+      <button type="button" class="meta-nueva" data-accion="nueva">+ Nueva meta</button>
+    </nav>
+
+    <section id="resumen" class="resumen" aria-live="polite"></section>
+
+    <section class="bloque" aria-labelledby="tMov">
+      <h2 id="tMov">Movimientos</h2>
+      <form id="formMov" class="mov-form" autocomplete="off">
+        <label class="campo">
+          <span>Monto</span>
+          <input id="movMonto" class="num" type="text" inputmode="decimal" placeholder="$ 0">
+        </label>
+        <label class="campo">
+          <span>Fecha</span>
+          <input id="movFecha" type="date">
+        </label>
+        <div class="mov-botones">
+          <button type="submit" class="boton boton-guardar" data-tipo="guardar">Guardé</button>
+          <button type="submit" class="boton boton-sacar" data-tipo="sacar">Saqué</button>
+        </div>
+      </form>
+      <p id="movError" class="error" role="alert"></p>
+      <ul id="movimientos" class="movimientos"></ul>
+    </section>
+
+    <section class="bloque" aria-labelledby="tDatos">
+      <h2 id="tDatos">Datos de la meta</h2>
+      <form id="formMeta" class="datos-meta" autocomplete="off">
+        <label class="campo ancho">
+          <span>¿Para qué ahorrás?</span>
+          <input id="nombre" type="text" maxlength="40" placeholder="Vacaciones, la bici, el fondo de emergencia…">
+        </label>
+        <label class="campo">
+          <span>Quiero juntar</span>
+          <input id="objetivo" class="num" type="text" inputmode="decimal" placeholder="$ 0">
+        </label>
+        <label class="campo">
+          <span>Para el</span>
+          <input id="fecha" type="date">
+        </label>
+        <label class="campo">
+          <span>Ya tenía ahorrado</span>
+          <input id="inicial" class="num" type="text" inputmode="decimal" placeholder="$ 0">
+        </label>
+        <label class="campo">
+          <span>Rinde por mes</span>
+          <span class="con-sufijo">
+            <input id="tasa" class="num" type="text" inputmode="decimal" placeholder="0" aria-describedby="ayudaTasa">
+            <span class="sufijo" aria-hidden="true">%</span>
+          </span>
+        </label>
+        <p id="ayudaTasa" class="nota ancho">Si la plata está en una billetera, cuenta remunerada o plazo fijo, poné lo que te paga por mes (TNA ÷ 12). Dejalo vacío si la guardás en el colchón.</p>
+        <p id="metaError" class="error ancho" role="alert"></p>
+      </form>
+      <button type="button" class="enlace borrar" data-accion="borrar-meta">Borrar esta meta</button>
+    </section>
+
+    <p class="pie">Es una estimación: el rendimiento real cambia mes a mes. Todo queda guardado en este dispositivo. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+</body>
+</html>
