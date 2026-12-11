@@ -15,24 +15,35 @@ function redSupabase() {
     auth: { persistSession: false, autoRefreshToken: false },
     realtime: { params: { eventsPerSecond: 20 } },
   });
+  // El servidor gratuito "se duerme" si no se usa y la primera consulta falla
+  // mientras despierta: reintentamos unos segundos antes de rendirnos.
+  const ESPERAS = [800, 1500, 2500, 4000, 6000];
+  async function reintentar(fn) {
+    let r;
+    for (let i = 0; ; i++) {
+      try { r = await fn(); } catch (e) { r = { error: e }; }
+      if (!r.error || i >= ESPERAS.length) return r;
+      await new Promise((ok) => setTimeout(ok, ESPERAS[i]));
+    }
+  }
   return {
     async cargar(codigo) {
-      const { data, error } = await sb.from(TABLA).select('estado, version').eq('codigo', codigo).maybeSingle();
-      if (error) throw new Error('No me pude conectar. Revisá internet.');
+      const { data, error } = await reintentar(() => sb.from(TABLA).select('estado, version').eq('codigo', codigo).maybeSingle());
+      if (error) throw new Error('No me pude conectar. Probá de nuevo en un momento.');
       return data;
     },
     async crear(codigo, estado) {
-      const { data, error } = await sb.rpc('monopoly_crear', { p_codigo: codigo, p_estado: estado });
-      if (error) throw new Error('No pude crear la partida. Revisá internet.');
+      const { data, error } = await reintentar(() => sb.rpc('monopoly_crear', { p_codigo: codigo, p_estado: estado }));
+      if (error) throw new Error('No pude crear la partida. Probá de nuevo en un momento.');
       return data === true;
     },
     async guardar(codigo, version, estado) {
-      const { data, error } = await sb.rpc('monopoly_guardar', { p_codigo: codigo, p_version: version, p_estado: estado });
-      if (error) throw new Error('No se pudo guardar. Revisá internet.');
+      const { data, error } = await reintentar(() => sb.rpc('monopoly_guardar', { p_codigo: codigo, p_version: version, p_estado: estado }));
+      if (error) throw new Error('No se pudo guardar. Probá de nuevo en un momento.');
       return data ?? null;
     },
     async borrar(codigo) {
-      const { error } = await sb.rpc('monopoly_borrar', { p_codigo: codigo });
+      const { error } = await reintentar(() => sb.rpc('monopoly_borrar', { p_codigo: codigo }));
       if (error) throw new Error('No se pudo borrar la partida');
     },
     suscribir(codigo, alCambiar, alEstado) {

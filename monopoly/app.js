@@ -987,7 +987,8 @@ document.addEventListener('submit', async (ev) => {
   const f = ev.target;
   const datos = new FormData(f);
   const boton = ev.submitter;
-  if (boton) boton.disabled = true;
+  const textoBoton = boton?.textContent;
+  if (boton) { boton.disabled = true; boton.textContent = 'Conectando…'; }
   try {
     if (f.dataset.form === 'crear') {
       const nombre = String(datos.get('nombre') || '').trim();
@@ -1019,7 +1020,7 @@ document.addEventListener('submit', async (ev) => {
   } catch (e) {
     avisar(e.message || 'Algo salió mal', 'error');
   } finally {
-    if (boton?.isConnected) boton.disabled = false;
+    if (boton?.isConnected) { boton.disabled = false; boton.textContent = textoBoton; }
   }
 });
 
