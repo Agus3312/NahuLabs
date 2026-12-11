@@ -50,6 +50,18 @@
         "Celular"
       ],
       "captura": "capturas/vaquita.jpg"
+    },
+    {
+      "nombre": "¿Cuotas o contado?",
+      "descripcion": "Antes de pagar, poné el precio de contado y el de cuotas: te dice qué conviene teniendo en cuenta la inflación o lo que rinde tu plata, y cuánto interés real tienen las cuotas.",
+      "url": "/cuotas/",
+      "estado": "en-vivo",
+      "etiquetas": [
+        "Día a día",
+        "Finanzas",
+        "Celular"
+      ],
+      "captura": "capturas/cuotas-o-contado.jpg"
     }
   ]
 }

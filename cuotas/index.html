@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="¿Cuotas o contado? Calculá qué te conviene teniendo en cuenta la inflación o lo que rinde tu plata.">
+  <meta name="theme-color" content="#f5f3ff">
+  <title>¿Cuotas o contado? · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <link rel="stylesheet" href="extra.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <div class="cabecera-titulo">
+        <span class="logo" aria-hidden="true">💳</span>
+        <h1 class="titulo">¿Cuotas o contado?</h1>
+      </div>
+    </header>
+
+    <section class="tarjeta">
+      <form id="form" class="pila" autocomplete="off">
+        <label class="campo">
+          <span>Precio de contado (con el descuento, si hay)</span>
+          <input id="contado" class="grande" type="text" inputmode="decimal" placeholder="$ 0">
+        </label>
+
+        <div class="campo">
+          <span>Cantidad de cuotas</span>
+          <div id="opcionesCuotas" class="chips chips-toggle" role="group" aria-label="Cantidad de cuotas"></div>
+        </div>
+
+        <div class="fila">
+          <label class="campo">
+            <span>Total en cuotas</span>
+            <input id="total" type="text" inputmode="decimal" placeholder="$ 0">
+          </label>
+          <label class="campo">
+            <span>O cada cuota de</span>
+            <input id="cuota" type="text" inputmode="decimal" placeholder="$ 0">
+          </label>
+        </div>
+        <button type="button" class="enlace izq" data-accion="sin-interes">Son sin interés (mismo precio que contado)</button>
+
+        <label class="campo">
+          <span>Inflación o rendimiento mensual de tu plata</span>
+          <div class="fila fila-tasa">
+            <input id="tasa" type="text" inputmode="decimal" value="2,5" aria-describedby="ayudaTasa">
+            <span class="sufijo">% por mes</span>
+          </div>
+          <small id="ayudaTasa" class="nota">Lo que pierde tu plata por mes (inflación) o lo que ganarías dejándola en un plazo fijo o billetera. Con 0% ves el resultado sin inflación.</small>
+        </label>
+
+        <label class="interruptor">
+          <input id="hoy" type="checkbox">
+          <span>La primera cuota se paga hoy (no el mes que viene)</span>
+        </label>
+      </form>
+    </section>
+
+    <section id="resultado" class="tarjeta veredicto" aria-live="polite">
+      <p class="vacio">Completá el precio de contado y el de cuotas.</p>
+    </section>
+
+    <section id="seccionDetalle" class="tarjeta" hidden>
+      <h2>Cuota por cuota</h2>
+      <table class="tabla">
+        <thead><tr><th>#</th><th>Pagás</th><th>Vale hoy</th></tr></thead>
+        <tbody id="detalle"></tbody>
+      </table>
+    </section>
+
+    <p class="pie">Es una estimación: no incluye impuestos ni gastos de la tarjeta. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+</body>
+</html>

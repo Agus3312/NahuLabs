@@ -1,0 +1,135 @@
+/* Agregados propios de ¿Cuotas o contado? sobre la base compartida con Vaquita. */
+
+h1.titulo {
+  margin: 0;
+  font-size: 24px;
+}
+.grande {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.fila > .campo {
+  flex: 1;
+  min-width: 0;
+}
+.fila-tasa {
+  align-items: center;
+}
+.fila-tasa input {
+  max-width: 110px;
+  text-align: right;
+  font-weight: 700;
+}
+.sufijo {
+  color: var(--suave);
+  font-weight: 600;
+  font-size: 15px;
+}
+.izq {
+  justify-self: start;
+  font-size: 14px;
+  margin-top: -4px;
+}
+.interruptor {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--suave);
+  cursor: pointer;
+}
+.interruptor input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--acento);
+  flex: none;
+}
+
+.veredicto {
+  text-align: center;
+}
+.veredicto .emoji {
+  font-size: 40px;
+  line-height: 1;
+}
+.veredicto h2 {
+  margin: 6px 0 4px;
+  font-size: 26px;
+  color: var(--tinta);
+  letter-spacing: -0.02em;
+}
+.veredicto.cuotas {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #fff;
+  border: 0;
+}
+.veredicto.contado {
+  background: linear-gradient(135deg, #0f766e, #115e59);
+  color: #fff;
+  border: 0;
+}
+.veredicto.cuotas h2,
+.veredicto.contado h2 {
+  color: #fff;
+}
+.veredicto .bajada {
+  margin: 0 0 14px;
+  opacity: 0.9;
+}
+.datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  text-align: left;
+}
+.datos div {
+  background: #ffffff1f;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.veredicto.igual .datos div {
+  background: var(--acento-suave);
+}
+.datos dt {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.datos dd {
+  margin: 2px 0 0;
+  font-weight: 700;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+}
+.tabla th {
+  text-align: right;
+  font-size: 12px;
+  color: var(--suave);
+  font-weight: 600;
+  padding: 0 0 6px;
+}
+.tabla td {
+  text-align: right;
+  padding: 7px 0;
+  border-top: 1px solid var(--borde);
+}
+.tabla th:first-child,
+.tabla td:first-child {
+  text-align: left;
+  color: var(--suave);
+}
+.tabla td:last-child {
+  font-weight: 700;
+}
+.nota-tasa {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
