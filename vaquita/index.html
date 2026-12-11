@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Vaquita: dividí gastos compartidos (asados, viajes, salidas) y sabé quién le paga a quién con la menor cantidad de transferencias.">
+  <meta name="theme-color" content="#fff7ed">
+  <title>Vaquita · Dividir gastos · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <div class="cabecera-titulo">
+        <span class="logo" aria-hidden="true">🐄</span>
+        <input id="titulo" class="titulo" type="text" maxlength="40" placeholder="Vaquita" aria-label="Nombre de la vaquita" autocomplete="off">
+      </div>
+      <button type="button" class="boton-fantasma" data-accion="nueva">Nueva</button>
+    </header>
+
+    <section class="tarjeta total" aria-live="polite">
+      <div>
+        <span class="etiqueta">Total gastado</span>
+        <strong id="total" class="total-monto">$0</strong>
+      </div>
+      <div class="total-lado">
+        <span class="etiqueta">Por persona</span>
+        <strong id="porPersona">—</strong>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>1 · ¿Quiénes son?</h2>
+      <form id="formPersona" class="fila" autocomplete="off">
+        <input id="nombre" type="text" maxlength="30" placeholder="Nombre (ej: Ana)" aria-label="Nombre de la persona" required>
+        <button type="submit" class="boton">Sumar</button>
+      </form>
+      <ul id="personas" class="chips" aria-label="Personas"></ul>
+    </section>
+
+    <section class="tarjeta" id="seccionGasto">
+      <h2>2 · Cargá un gasto</h2>
+      <form id="formGasto" class="pila" autocomplete="off">
+        <div class="fila">
+          <input id="descripcion" type="text" maxlength="60" placeholder="¿Qué? (ej: Carne)" aria-label="Descripción">
+          <input id="monto" class="monto" type="text" inputmode="decimal" placeholder="$ 0" aria-label="Monto" required>
+        </div>
+        <label class="campo">
+          <span>Pagó</span>
+          <select id="pagador" aria-label="Quién pagó"></select>
+        </label>
+        <div class="campo">
+          <span>Entre <button type="button" class="enlace" data-accion="todos">todos</button></span>
+          <div id="entre" class="chips chips-toggle" role="group" aria-label="Entre quiénes se divide"></div>
+        </div>
+        <button type="submit" class="boton boton-grande">Agregar gasto</button>
+      </form>
+      <p id="faltanPersonas" class="nota" hidden>Sumá al menos 2 personas para cargar gastos.</p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>3 · ¿Quién le paga a quién?</h2>
+      <ul id="transferencias" class="transferencias" aria-live="polite"></ul>
+      <details class="detalle">
+        <summary>Ver saldo de cada uno</summary>
+        <ul id="saldos" class="saldos"></ul>
+      </details>
+      <div class="acciones">
+        <button type="button" class="boton" data-accion="copiar">📋 Copiar para WhatsApp</button>
+        <button type="button" class="boton boton-secundario" data-accion="link">🔗 Compartir link</button>
+      </div>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Gastos cargados</h2>
+      <ul id="gastos" class="gastos"></ul>
+    </section>
+
+    <p class="pie">Se guarda solo en este dispositivo. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+</body>
+</html>

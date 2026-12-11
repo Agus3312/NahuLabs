@@ -38,6 +38,18 @@
         "Celular"
       ],
       "captura": "capturas/monopoly.jpg"
+    },
+    {
+      "nombre": "Vaquita",
+      "descripcion": "Dividí los gastos del asado, el viaje o la salida: cargás quién pagó qué y te dice quién le paga a quién con la menor cantidad de transferencias. Lo mandás al grupo en un toque.",
+      "url": "/vaquita/",
+      "estado": "en-vivo",
+      "etiquetas": [
+        "Día a día",
+        "Gastos",
+        "Celular"
+      ],
+      "captura": "capturas/vaquita.jpg"
     }
   ]
 }
