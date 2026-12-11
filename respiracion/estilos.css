@@ -1,0 +1,159 @@
+/* Respiración guiada · agua quieta: verde lago, ámbar para retener, azul pizarra para soltar. */
+
+@font-face {
+  font-family: "Inter Light Local";
+  src: url("/fonts/inter-300.ttf") format("truetype");
+  font-weight: 300;
+  font-display: swap;
+}
+
+:root {
+  --fondo: #eaf1ef;
+  --papel: #f7faf9;
+  --tinta: #142b2b;
+  --suave: #4d6664;
+  --linea: #c9d9d5;
+  --inhalar: #1f6f69;
+  --retener: #8a5d12;
+  --exhalar: #3a5f9a;
+  --actual: var(--inhalar);
+  --fuente: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, system-ui, sans-serif;
+  --liviana: "Inter Light Local", -apple-system, system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+body[data-fase="inhalar"] { --actual: var(--inhalar); }
+body[data-fase="retener-lleno"], body[data-fase="retener-vacio"] { --actual: var(--retener); }
+body[data-fase="exhalar"] { --actual: var(--exhalar); }
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+:focus-visible { outline: 3px solid var(--inhalar); outline-offset: 2px; }
+
+.cabecera { display: flex; align-items: center; gap: 12px; }
+.volver {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--linea);
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: 18px;
+}
+.titulo { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.015em; }
+
+/* Selector de ejercicio */
+.patrones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; border-radius: 16px; background: #dde8e5; }
+.patron {
+  min-height: 52px;
+  border: 0; border-radius: 12px;
+  background: transparent;
+  color: var(--suave);
+  font: inherit;
+  cursor: pointer;
+  display: grid; align-content: center; gap: 1px;
+  padding: 6px 4px;
+}
+.patron b { font-size: 15px; color: var(--tinta); }
+.patron small { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.patron[aria-checked="true"] { background: var(--papel); box-shadow: 0 1px 3px #14302c22; }
+.patron[aria-checked="true"] small { color: var(--inhalar); font-weight: 600; }
+
+/* Escenario: la figura que respira */
+.escenario { position: relative; width: min(100%, 340px); margin: 0 auto; aspect-ratio: 1; }
+.figura { width: 100%; height: 100%; display: block; overflow: visible; }
+.tramo { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; opacity: 0.22; transition: opacity 0.3s; }
+.tramo.activo { opacity: 1; }
+.tramo[data-tipo="inhalar"] { stroke: var(--inhalar); }
+.tramo[data-tipo="retener-lleno"], .tramo[data-tipo="retener-vacio"] { stroke: var(--retener); }
+.tramo[data-tipo="exhalar"] { stroke: var(--exhalar); }
+.disco {
+  fill: color-mix(in srgb, var(--actual) 14%, var(--papel));
+  stroke: color-mix(in srgb, var(--actual) 45%, transparent);
+  stroke-width: 1.5;
+  transition: fill 0.6s, stroke 0.6s;
+}
+.punto { fill: var(--actual); stroke: var(--papel); stroke-width: 3; transition: fill 0.6s; }
+.centro {
+  position: absolute; inset: 0;
+  display: grid; place-content: center; justify-items: center;
+  text-align: center; pointer-events: none;
+}
+.centro p { margin: 0; }
+.fase { font-family: var(--liviana); font-weight: 300; font-size: 40px; line-height: 1; letter-spacing: -0.02em; color: var(--actual); }
+.cuenta { font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; min-height: 1.3em; margin-top: 4px !important; }
+.detalle { font-size: 14px; color: var(--suave); max-width: 15ch; }
+
+.estado { margin: -4px 0 0; text-align: center; color: var(--suave); font-size: 15px; font-variant-numeric: tabular-nums; min-height: 1.45em; }
+
+/* Mandos */
+.mandos { display: flex; gap: 10px; }
+.boton {
+  min-height: 52px; border-radius: 26px; border: 0;
+  font: 600 17px/1 var(--fuente);
+  cursor: pointer; padding: 0 22px;
+}
+.principal { flex: 1; background: var(--inhalar); color: #fff; }
+.principal:active { background: #17534f; }
+.secundario { background: transparent; color: var(--tinta); border: 1.5px solid var(--linea); }
+
+/* Pasos (alternativa textual) */
+.pasos { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; justify-content: center; }
+.pasos li { font-size: 15px; color: var(--suave); font-variant-numeric: tabular-nums; padding: 2px 0; border-bottom: 2px solid transparent; }
+.pasos li b { font-weight: 600; color: var(--tinta); }
+.pasos li[aria-current="step"] { color: var(--tinta); border-bottom-color: var(--actual); }
+
+.nota { margin: 0; color: var(--suave); font-size: 14.5px; text-align: center; text-wrap: pretty; }
+.nota.chica { font-size: 13.5px; text-align: left; }
+
+.ajustes { border: 0; margin: 6px 0 0; padding: 14px 0 0; border-top: 1px solid var(--linea); }
+.ajustes legend { padding: 0; font-weight: 600; font-size: 15px; margin-bottom: 8px; float: left; width: 100%; }
+.duraciones { clear: both; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.duracion {
+  min-height: 44px; border-radius: 12px;
+  border: 1.5px solid var(--linea); background: transparent;
+  font: 500 15px/1 var(--fuente); color: var(--tinta);
+  font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.duracion[aria-checked="true"] { border-color: var(--inhalar); background: var(--papel); color: var(--inhalar); font-weight: 700; }
+.duracion:disabled, .patron:disabled { cursor: not-allowed; opacity: 0.55; }
+
+.interruptor { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; cursor: pointer; }
+.interruptor input { width: 22px; height: 22px; accent-color: var(--inhalar); margin: 0; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.pie { margin: 10px 0 0; text-align: center; font-size: 13.5px; color: var(--suave); }
+.pie a { color: var(--inhalar); }
+
+/* Sin animación: la figura queda quieta y manda el texto */
+body.quieto .punto { display: none; }
+body.quieto .tramo, body.quieto .disco, body.quieto .punto { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tramo, .disco, .punto { transition: none; }
+}
+
+@media (min-width: 600px) {
+  .app { padding-top: 32px; }
+}
