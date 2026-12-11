@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Escalar receta: pegá los ingredientes, cambiá las porciones o el molde y te recalcula todo con medidas de cocina (huevos enteros, 1 y 1/2 taza, gramos redondos).">
+  <meta name="theme-color" content="#e4ece6">
+  <title>Escalar receta · NahuLabs</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <a class="volver" href="/" aria-label="Volver a NahuLabs">←</a>
+      <h1 class="titulo">Escalar receta</h1>
+    </header>
+
+    <section class="panel" aria-label="Cuánto escalar">
+      <div class="segmento" role="group" aria-label="Escalar según">
+        <button type="button" data-accion="modo" data-modo="porciones" aria-pressed="true">Por porciones</button>
+        <button type="button" data-accion="modo" data-modo="molde" aria-pressed="false">Por molde</button>
+      </div>
+
+      <div id="panelPorciones" class="porciones">
+        <label class="campo">
+          <span>La receta rinde</span>
+          <input id="orig" class="num" type="text" inputmode="decimal" value="8" aria-describedby="sufOrig">
+          <small id="sufOrig">porciones</small>
+        </label>
+        <div class="campo">
+          <label for="nuevas">La quiero para</label>
+          <div class="paso">
+            <button type="button" class="paso-b" data-accion="menos" aria-label="Una porción menos">−</button>
+            <input id="nuevas" class="num num-grande" type="text" inputmode="decimal" value="12">
+            <button type="button" class="paso-b" data-accion="mas" aria-label="Una porción más">+</button>
+          </div>
+          <small>porciones</small>
+        </div>
+      </div>
+
+      <div id="panelMolde" class="moldes" hidden>
+        <fieldset class="molde" data-molde="o">
+          <legend>Molde de la receta</legend>
+          <select id="formaO" aria-label="Forma del molde de la receta">
+            <option value="redondo">Redondo</option>
+            <option value="rectangular">Rectangular o cuadrado</option>
+          </select>
+          <div class="medidas" data-forma="redondo">
+            <label><input id="diamO" class="num" type="text" inputmode="decimal" value="24" aria-label="Diámetro del molde de la receta en cm"><span>cm de diámetro</span></label>
+          </div>
+          <div class="medidas" data-forma="rectangular">
+            <label><input id="largoO" class="num" type="text" inputmode="decimal" value="30" aria-label="Largo del molde de la receta en cm"></label>
+            <span aria-hidden="true">×</span>
+            <label><input id="anchoO" class="num" type="text" inputmode="decimal" value="20" aria-label="Ancho del molde de la receta en cm"><span>cm</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="molde" data-molde="n">
+          <legend>Tu molde</legend>
+          <select id="formaN" aria-label="Forma de tu molde">
+            <option value="redondo">Redondo</option>
+            <option value="rectangular">Rectangular o cuadrado</option>
+          </select>
+          <div class="medidas" data-forma="redondo">
+            <label><input id="diamN" class="num" type="text" inputmode="decimal" value="26" aria-label="Diámetro de tu molde en cm"><span>cm de diámetro</span></label>
+          </div>
+          <div class="medidas" data-forma="rectangular">
+            <label><input id="largoN" class="num" type="text" inputmode="decimal" value="35" aria-label="Largo de tu molde en cm"></label>
+            <span aria-hidden="true">×</span>
+            <label><input id="anchoN" class="num" type="text" inputmode="decimal" value="25" aria-label="Ancho de tu molde en cm"><span>cm</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <p class="factor" aria-live="polite"><span>Todo se multiplica por</span> <strong id="factor">×1,5</strong></p>
+      <p id="detalleFactor" class="nota"></p>
+    </section>
+
+    <section class="receta">
+      <div class="receta-cab">
+        <label for="texto">Tus ingredientes, uno por renglón</label>
+        <button type="button" class="enlace" data-accion="borrar">Borrar</button>
+      </div>
+      <textarea id="texto" rows="7" spellcheck="false" placeholder="Pegá acá la lista. Ej:&#10;3 huevos&#10;250 g de harina&#10;1/2 taza de leche"></textarea>
+    </section>
+
+    <section class="ficha" aria-labelledby="tituloFicha">
+      <h2 id="tituloFicha">Para 12 porciones</h2>
+      <ul id="resultado" class="renglones" aria-live="polite"></ul>
+      <button type="button" class="boton" data-accion="copiar">Copiar ingredientes</button>
+    </section>
+
+    <p class="pie">Huevos enteros, tazas en cuartos y tercios, gramos redondos. En moldes se asume la misma altura. Hecho porque sí · <a href="/">NahuLabs</a></p>
+  </main>
+  <div id="aviso" class="aviso" role="status" hidden></div>
+</body>
+</html>

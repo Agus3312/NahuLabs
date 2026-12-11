@@ -24,13 +24,13 @@ test('el aumento por IPC es compuesto, no la suma', () => {
   const r = A.calcular({ monto: 50000000, modo: 'ipc', tasas: [0.02, 0.03, 0.025] });
   cerca(r.factor, 1.02 * 1.03 * 1.025);
   assert.ok(r.aumento > 0.075); // la suma simple daría 7,5%
-  assert.equal(r.nuevo, Math.round(50000000 * 1.02 * 1.03 * 1.025));
+  assert.equal(r.nuevo, Math.round((50000000 * 1.02 * 1.03 * 1.025) / 100) * 100);
   assert.equal(r.diferencia, r.nuevo - 50000000);
 });
 
 test('un mes con inflación negativa resta', () => {
-  const r = A.calcular({ monto: 100000, modo: 'ipc', tasas: [0.01, -0.01] });
-  assert.equal(r.nuevo, Math.round(100000 * 1.01 * 0.99));
+  const r = A.calcular({ monto: 10000000, modo: 'ipc', tasas: [0.01, -0.01] });
+  assert.equal(r.nuevo, 9999000);
   assert.ok(r.diferencia < 0);
 });
 

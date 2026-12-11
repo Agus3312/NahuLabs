@@ -93,7 +93,7 @@ function cronograma(m, r) {
   const filas = Array.from({ length: Math.min(r.meses, 120) }, (_, k) => {
     const n = k + 1;
     const saldo = M.valorFuturo(r.saldo, r.porMes, n, m.tasa);
-    return `<tr><td>${mesCorto(M.sumarMeses(hoy, n))}</td><td>${plata(Math.round(saldo))}</td></tr>`;
+    return `<tr><td>${mesCorto(M.sumarMeses(hoy, n))}</td><td>${plata(Math.round(saldo / 100) * 100)}</td></tr>`;
   }).join('');
   return `<details class="cronograma"><summary>Cómo crece mes a mes</summary>
     <table><thead><tr><th>Mes</th><th>Tendrías</th></tr></thead><tbody>${filas}</tbody></table></details>`;

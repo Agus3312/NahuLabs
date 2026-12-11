@@ -68,7 +68,7 @@ export function calcular({ monto, modo, tasas = [], total = null, icl0 = null, i
   } else {
     return { error: 'modo' };
   }
-  const nuevo = Math.round(monto * factor);
+  const nuevo = Math.round((monto * factor) / 100) * 100; // a pesos enteros, como se paga un alquiler
   return { factor, aumento: factor - 1, nuevo, diferencia: nuevo - monto };
 }
 
